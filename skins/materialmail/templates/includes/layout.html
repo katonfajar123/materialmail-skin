@@ -1,0 +1,178 @@
+<roundcube:add_label name="back" />
+<roundcube:add_label name="errortitle" />
+<roundcube:add_label name="options" />
+<roundcube:add_label name="plaintoggle" />
+<roundcube:add_label name="htmltoggle" />
+<roundcube:add_label name="previous" />
+<roundcube:add_label name="next" />
+<roundcube:add_label name="select" />
+<roundcube:add_label name="close" />
+<roundcube:add_label name="browse" />
+<roundcube:add_label name="choosefile" />
+<roundcube:add_label name="choosefiles" />
+<roundcube:add_label name="mm_toggle_sidebar" />
+<roundcube:add_label name="mm_expand_sidebar" />
+<roundcube:add_label name="mm_collapse_sidebar" />
+<roundcube:add_label name="mm_account_menu" />
+<roundcube:add_label name="mm_search_mail" />
+<roundcube:add_label name="mm_search_options" />
+<roundcube:add_label name="mm_starred" />
+<roundcube:add_label name="mm_labels" />
+<roundcube:add_label name="mm_archive" />
+<roundcube:add_label name="mm_mark_read" />
+<roundcube:add_label name="mm_mark_unread" />
+<roundcube:add_label name="mm_delete" />
+<roundcube:add_label name="mm_more_actions" />
+<roundcube:add_label name="mm_select_all" />
+<roundcube:add_label name="mm_range_of_total" />
+<roundcube:object name="doctype" value="html5" />
+<roundcube:if condition="!env:framed || env:extwin" />
+<html>
+<roundcube:else />
+<html class="iframe">
+<roundcube:endif />
+<head>
+	<roundcube:object name="meta" />
+	<roundcube:object name="links" />
+	<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+	<link rel="stylesheet" href="/deps/bootstrap.min.css">
+	<roundcube:if condition="config:devel_mode" />
+		<link rel="stylesheet/less" href="/styles/styles.less">
+		<roundcube:link rel="stylesheet/less" href="/styles/print.less" condition="env:action == 'print'" />
+		<script src="/deps/less.min.js" data-env="development"></script>
+	<roundcube:else />
+		<link rel="stylesheet" href="/styles/styles.min.css">
+		<roundcube:link rel="stylesheet" href="/styles/print.min.css" condition="env:action == 'print'" />
+	<roundcube:endif />
+	<link rel="stylesheet" href="/styles/materialmail.css">
+	<link rel="stylesheet" href="/styles/materialmail-dark.css">
+	<roundcube:if condition="env:action != 'print'" />
+		<script src="/skin-init.js"></script>
+	<roundcube:endif />
+</head>
+<body class="task-<roundcube:exp expression="env:error_task ?: env:task ?: 'error'"> action-<roundcube:exp expression="asciiwords(env:action, true, '-') ?: 'none'">">
+	<roundcube:if condition="!env:framed || env:extwin" />
+		<div id="<roundcube:exp expression="env:action == 'print' ? 'print-' : ''">layout">
+		<roundcube:if condition="!env:extwin && env:task != 'login' && env:error_task != 'login' && env:action != 'print'" />
+			<header id="mm-topbar" class="mm-topbar" role="banner">
+				<div class="mm-topbar-start">
+					<button type="button" id="mm-sidebar-toggle" class="mm-icon-btn mm-hamburger"
+						aria-label="<roundcube:label name='mm_toggle_sidebar' />"
+						title="<roundcube:label name='mm_toggle_sidebar' />"
+						aria-expanded="true">
+						<span class="mm-hamburger-bars" aria-hidden="true"></span>
+					</button>
+					<a href="./?_task=mail" class="mm-brand" aria-label="<roundcube:object name='productname' />">
+						<roundcube:object name="logo" src="/images/logo.svg" id="logo" alt="Logo" />
+						<span class="mm-brand-title"><roundcube:object name="productname" /></span>
+					</a>
+				</div>
+
+				<div id="mm-topbar-search" class="mm-topbar-center">
+					<roundcube:if condition="env:task == 'mail' && (env:action == '' || env:action == 'list')" />
+						<roundcube:add_label name="showunread" />
+						<roundcube:object name="searchform" id="mailsearchform" wrapper="searchbar menu mm-searchbar"
+							label="mailquicksearchbox" buttontitle="findmail" options="searchmenu" ariatag="h2" />
+						<div id="searchmenu" class="hidden searchoptions scroller propform formcontainer mm-search-dropdown"
+							aria-labelledby="aria-label-search-menu" aria-controls="messagelist">
+							<h3 id="aria-label-search-menu" class="voice"><roundcube:label name="searchmod" /></h3>
+							<div class="formcontent">
+								<ul class="proplist">
+									<li><label><input type="checkbox" name="s_mods[]" value="subject" /><roundcube:label name="subject" /></label></li>
+									<li class="with-sublist">
+										<label><input type="checkbox" name="s_mods[]" value="sender" /><roundcube:label name="sender" /></label>
+										<a class="button icon dropdown" role="button" href="#" title="<roundcube:label name="details" />" aria-label="<roundcube:label name="details" />"></a>
+										<ul class="proplist d-none">
+											<li><label><input type="checkbox" name="s_mods[]" value="from" /><roundcube:label name="from" /></label></li>
+											<li><label><input type="checkbox" name="s_mods[]" value="replyto" /><roundcube:label name="replyto" /></label></li>
+											<li><label><input type="checkbox" name="s_mods[]" value="followupto" /><roundcube:label name="followupto" /></label></li>
+										</ul>
+									</li>
+									<li class="with-sublist">
+										<label><input type="checkbox" name="s_mods[]" value="recipient" /><roundcube:label name="recipient" /></label>
+										<a class="button icon dropdown" role="button" href="#" title="<roundcube:label name="details" />" aria-label="<roundcube:label name="details" />"></a>
+										<ul class="proplist d-none">
+											<li><label><input type="checkbox" name="s_mods[]" value="to" /><roundcube:label name="to" /></label></li>
+											<li><label><input type="checkbox" name="s_mods[]" value="cc" /><roundcube:label name="cc" /></label></li>
+											<li><label><input type="checkbox" name="s_mods[]" value="bcc" /><roundcube:label name="bcc" /></label></li>
+										</ul>
+									</li>
+									<li><label><input type="checkbox" name="s_mods[]" value="body" /><roundcube:label name="body" /></label></li>
+									<li><label><input type="checkbox" name="s_mods[]" value="text" /><roundcube:label name="msgtext" /></label></li>
+								</ul>
+								<div class="input-group">
+									<div class="input-group-prepend">
+										<label for="searchfilter" class="input-group-text"><roundcube:label name="type" /></label>
+									</div>
+									<roundcube:object name="searchfilter" id="searchfilter" noevent="true" class="custom-select" />
+								</div>
+								<div class="input-group">
+									<div class="input-group-prepend">
+										<label for="s_interval" class="input-group-text"><roundcube:label name="date" /></label>
+									</div>
+									<roundcube:object name="searchinterval" id="s_interval" class="custom-select" />
+								</div>
+								<div class="input-group">
+									<div class="input-group-prepend">
+										<label for="s_scope" class="input-group-text"><roundcube:label name="searchscope" /></label>
+									</div>
+									<select name="s_scope" id="s_scope" class="custom-select">
+										<option value="base"><roundcube:label name="currentfolder" /></option>
+										<option value="sub"><roundcube:label name="subfolders" /></option>
+										<option value="all"><roundcube:label name="allfolders" /></option>
+									</select>
+								</div>
+							</div>
+							<div class="formbuttons">
+								<button type="button" class="btn btn-primary icon search" data-mm-command="search"><roundcube:label name="search" /></button>
+							</div>
+						</div>
+						<span class="mm-search-anchor" aria-hidden="true"></span>
+					<roundcube:endif />
+				</div>
+
+				<div class="mm-topbar-end">
+					<roundcube:if condition="config:dark_mode_support" />
+						<roundcube:add_label name="darkmode" />
+						<roundcube:add_label name="lightmode" />
+						<button type="button" id="mm-theme-btn" class="mm-icon-btn mm-theme-btn"
+							aria-label="<roundcube:label name='darkmode' />"
+							title="<roundcube:label name='darkmode' />"></button>
+					<roundcube:endif />
+					<roundcube:button command="settings" type="link" class="mm-icon-btn mm-settings-btn"
+						label="settings" title="settings" innerclass="inner" />
+					<a href="#account" id="mm-user-btn" class="mm-user-avatar-btn" role="button"
+						data-popup="mm-user-menu" aria-haspopup="true" aria-expanded="false"
+						aria-label="<roundcube:label name='mm_account_menu' />"
+						title="<roundcube:object name='username' />">
+						<span id="mm-user-initial" class="mm-avatar-circle" data-username="<roundcube:object name='username' />">U</span>
+					</a>
+				</div>
+			</header>
+
+			<div id="mm-user-menu" class="popupmenu mm-account-popup">
+				<div class="mm-account-card">
+					<span class="mm-avatar-circle mm-avatar-lg" data-username="<roundcube:object name='username' />">U</span>
+					<div class="mm-account-info">
+						<span class="mm-account-email"><roundcube:object name="username" /></span>
+					</div>
+				</div>
+				<ul class="menu listing iconized" role="menu" aria-label="<roundcube:label name='mm_account_menu' />">
+					<roundcube:button type="link-menuitem" command="settings" label="settings" class="settings active" />
+					<roundcube:if condition="config:dark_mode_support" />
+						<li role="menuitem">
+							<a href="#theme" id="mm-menu-theme-toggle" class="theme dark active" role="button">
+								<span class="inner"><roundcube:label name="darkmode" /></span>
+							</a>
+						</li>
+					<roundcube:endif />
+					<li role="menuitem">
+						<a href="#about" class="about active" role="button" data-mm-ui="about_dialog">
+							<span class="inner"><roundcube:label name="about" /></span>
+						</a>
+					</li>
+					<roundcube:button type="link-menuitem" command="logout" label="logout" class="logout active" />
+				</ul>
+			</div>
+		<roundcube:endif />
+	<roundcube:endif />

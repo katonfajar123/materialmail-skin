@@ -1,0 +1,2159 @@
+/**
+ * MaterialMail Skin for Roundcube Webmail (extends Elastic)
+ * Material Design 3 / Modern Clean Mailbox Layout - Light Theme & Core Layout
+ *
+ * @license GPL-3.0-or-later
+ */
+
+:root {
+    --mm-bg-app: #f6f8fc;
+    --mm-bg-surface: #ffffff;
+    --mm-bg-read: #f2f6fc;
+    --mm-bg-search: #e9eef6;
+    --mm-bg-search-focus: #ffffff;
+    --mm-bg-compose: #c2e7ff;
+    --mm-bg-compose-hover: #b3dffc;
+    --mm-text-compose: #001d35;
+    --mm-primary: #0b57d0;
+    --mm-primary-hover: #0842a0;
+    --mm-on-primary: #ffffff;
+    --mm-active-pill: #d3e3fd;
+    --mm-active-text: #041e49;
+    --mm-selected-row: #d3e3fd;
+    --mm-text-primary: #1f1f1f;
+    --mm-text-secondary: #444746;
+    --mm-border: #e0e3e7;
+    --mm-hover-bg: rgba(31, 31, 31, 0.06);
+    --mm-star-active: #f4b400;
+    --mm-danger: #b3261e;
+    --mm-topbar-height: 64px;
+    --mm-sidebar-width: 256px;
+    --mm-rail-width: 72px;
+    --mm-radius-card: 16px;
+    --mm-radius-pill: 999px;
+    --mm-row-height: 40px;
+    --mm-transition: 170ms cubic-bezier(0.2, 0, 0, 1);
+    --mm-shadow-hover: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0,
+        0 1px 2px 0 rgba(60, 64, 67, 0.25), 0 1px 3px 1px rgba(60, 64, 67, 0.12);
+    --mm-shadow-elevated: 0 2px 6px 2px rgba(60, 64, 67, 0.14), 0 1px 2px 0 rgba(60, 64, 67, 0.24);
+    --mm-shadow-compose: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+html.mm-density-default {
+    --mm-row-height: 40px;
+}
+
+html.mm-density-comfortable {
+    --mm-row-height: 46px;
+}
+
+html.mm-density-compact {
+    --mm-row-height: 32px;
+}
+
+/* ==========================================================================
+   1. Base Typography, Focus Accessibility (WCAG AA), & Surface Defaults
+   ========================================================================== */
+
+html {
+    font-size: 14px;
+}
+
+body {
+    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    color: var(--mm-text-primary);
+    background-color: var(--mm-bg-app);
+    -webkit-font-smoothing: antialiased;
+}
+
+html.iframe body {
+    background-color: var(--mm-bg-surface);
+}
+
+body.mm-watermark-page {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--mm-bg-surface);
+    color: var(--mm-text-secondary);
+}
+
+/* Clear keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--mm-primary) !important;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Top Application Header (#mm-topbar)
+   ========================================================================== */
+
+#mm-topbar {
+    height: var(--mm-topbar-height);
+    min-height: var(--mm-topbar-height);
+    padding: 0 12px;
+    background-color: var(--mm-bg-app);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 102;
+    flex-shrink: 0;
+}
+
+.mm-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 232px;
+    flex-shrink: 0;
+}
+
+.mm-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    color: var(--mm-text-primary) !important;
+    padding: 4px 8px 4px 4px;
+    border-radius: 12px;
+    transition: background-color var(--mm-transition);
+}
+
+.mm-brand:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-brand img#logo {
+    width: 34px;
+    height: 34px;
+    max-height: 34px;
+    object-fit: contain;
+}
+
+.mm-brand-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--mm-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 175px;
+}
+
+/* Circular icon buttons in topbar & toolbars */
+.mm-icon-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mm-text-secondary) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background-color var(--mm-transition), color var(--mm-transition);
+    padding: 0;
+    position: relative;
+}
+
+.mm-icon-btn:hover {
+    background-color: var(--mm-hover-bg);
+    color: var(--mm-text-primary) !important;
+}
+
+.mm-icon-btn .inner {
+    display: none;
+}
+
+.mm-hamburger-bars::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    font-size: 1.15rem;
+    content: "\f0c9";
+    line-height: 1;
+}
+
+.mm-settings-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    font-size: 1.2rem;
+    content: "\f013";
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+.mm-theme-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    font-size: 1.15rem;
+    content: "\f186";
+    line-height: 1;
+}
+
+.mm-theme-btn.is-dark::before {
+    content: "\f185";
+}
+
+/* Search Bar in Top Header */
+.mm-topbar-center {
+    flex: 1 1 auto;
+    max-width: 720px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mm-topbar-center .searchbar {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    line-height: 46px;
+    background-color: var(--mm-bg-search);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 0 8px 0 14px;
+    display: flex;
+    align-items: center;
+    transition: background-color var(--mm-transition), box-shadow var(--mm-transition), border-color var(--mm-transition);
+    margin: 0;
+}
+
+.mm-topbar-center .searchbar:focus-within,
+.mm-topbar-center .searchbar.open {
+    background-color: var(--mm-bg-search-focus);
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2), 0 2px 6px 2px rgba(60, 64, 67, 0.1);
+}
+
+.mm-topbar-center .searchbar form {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin: 0;
+}
+
+.mm-topbar-center .searchbar form::before {
+    color: var(--mm-text-secondary);
+    font-size: 1.05rem;
+    line-height: 46px;
+    height: 46px;
+    margin-right: 8px;
+}
+
+.mm-topbar-center .searchbar input {
+    height: 42px;
+    font-size: 1rem;
+    color: var(--mm-text-primary);
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 8px 0 2px;
+    width: 100%;
+}
+
+.mm-topbar-center .searchbar input::placeholder {
+    color: var(--mm-text-secondary);
+    opacity: 0.9;
+}
+
+.mm-topbar-center .searchbar a.button {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mm-text-secondary);
+    margin: 0 1px;
+    transition: background-color var(--mm-transition);
+}
+
+.mm-topbar-center .searchbar a.button:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-topbar-center .searchbar a.button::before {
+    height: auto !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    float: none !important;
+    font-size: 1.05rem;
+}
+
+.mm-topbar-center .mm-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 75vh;
+    background-color: var(--mm-bg-surface);
+    border: 1px solid var(--mm-border);
+    border-radius: 16px;
+    box-shadow: var(--mm-shadow-elevated);
+    z-index: 250;
+    padding: 16px;
+}
+
+.mm-topbar-center .mm-search-anchor {
+    display: none !important;
+}
+
+/* Topbar Right Actions & User Avatar */
+.mm-topbar-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mm-user-avatar-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    padding: 3px;
+    transition: background-color var(--mm-transition);
+}
+
+.mm-user-avatar-btn:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-avatar-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--mm-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    flex-shrink: 0;
+}
+
+.mm-avatar-circle.mm-avatar-lg {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+}
+
+.mm-account-popup {
+    min-width: 260px;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: var(--mm-shadow-elevated) !important;
+    border: 1px solid var(--mm-border) !important;
+}
+
+.mm-account-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--mm-bg-app);
+    border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-account-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.mm-account-email {
+    display: block;
+    font-weight: 500;
+    color: var(--mm-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. Main Application Grid & Layout Modes (Desktop ≥ 1024px)
+   ========================================================================== */
+
+body:not(.task-login):not(.action-print) #layout {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--mm-bg-app);
+}
+
+@media screen and (min-width: 1024px) {
+    /* Mail main view: CSS Grid for seamless no_split, right split, and bottom split */
+    body.task-mail.action-none #layout,
+    body.task-mail.action-list #layout {
+        display: grid;
+        grid-template-rows: var(--mm-topbar-height) minmax(0, 1fr);
+        grid-template-columns: var(--mm-sidebar-width) minmax(0, 1fr);
+        transition: grid-template-columns var(--mm-transition);
+    }
+
+    html.mm-sidebar-collapsed body.task-mail.action-none #layout,
+    html.mm-sidebar-collapsed body.task-mail.action-list #layout {
+        grid-template-columns: var(--mm-rail-width) minmax(0, 1fr);
+    }
+
+    body.task-mail.action-none #mm-topbar,
+    body.task-mail.action-list #mm-topbar {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    /* Hide duplicate taskmenu rail on desktop Mail list since Compose/Folders/Contacts/Settings are in sidebar */
+    body.task-mail.action-none #layout-menu,
+    body.task-mail.action-list #layout-menu {
+        display: none !important;
+    }
+
+    body.task-mail.action-none #layout-sidebar,
+    body.task-mail.action-list #layout-sidebar {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    /* Reading Pane Mode 1: No Split (Gmail default) */
+    html.mm-pane-no_split body.task-mail.action-none #layout-list,
+    html.mm-pane-no_split body.task-mail.action-list #layout-list {
+        grid-column: 2;
+        grid-row: 2;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 16px 12px 0;
+        border-radius: var(--mm-radius-card);
+        border: 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    html.mm-pane-no_split body.task-mail.action-none #layout-content,
+    html.mm-pane-no_split body.task-mail.action-list #layout-content {
+        display: none !important;
+    }
+
+    html.mm-pane-no_split.mm-reading-open body.task-mail.action-none #layout-list,
+    html.mm-pane-no_split.mm-reading-open body.task-mail.action-list #layout-list {
+        display: none !important;
+    }
+
+    html.mm-pane-no_split.mm-reading-open body.task-mail.action-none #layout-content,
+    html.mm-pane-no_split.mm-reading-open body.task-mail.action-list #layout-content {
+        display: flex !important;
+        grid-column: 2;
+        grid-row: 2;
+        width: auto !important;
+        margin: 0 16px 12px 0;
+        border-radius: var(--mm-radius-card);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    html.mm-pane-no_split.mm-reading-open #layout-content .mm-back-btn {
+        display: inline-flex !important;
+    }
+
+    html.mm-pane-no_split #layout-list > .column-resizer,
+    html.mm-pane-no_split #layout-sidebar > .column-resizer {
+        display: none !important;
+    }
+
+    /* Reading Pane Mode 2: Split Right */
+    html.mm-pane-right body.task-mail.action-none #layout,
+    html.mm-pane-right body.task-mail.action-list #layout {
+        grid-template-columns: var(--mm-sidebar-width) minmax(320px, 40%) minmax(0, 1fr);
+    }
+
+    html.mm-pane-right.mm-sidebar-collapsed body.task-mail.action-none #layout,
+    html.mm-pane-right.mm-sidebar-collapsed body.task-mail.action-list #layout {
+        grid-template-columns: var(--mm-rail-width) minmax(320px, 40%) minmax(0, 1fr);
+    }
+
+    html.mm-pane-right body.task-mail.action-none #layout-list,
+    html.mm-pane-right body.task-mail.action-list #layout-list {
+        grid-column: 2;
+        grid-row: 2;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 0 12px 0;
+        border-radius: var(--mm-radius-card) 0 0 var(--mm-radius-card);
+        border-right: 1px solid var(--mm-border);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    html.mm-pane-right body.task-mail.action-none #layout-content,
+    html.mm-pane-right body.task-mail.action-list #layout-content {
+        grid-column: 3;
+        grid-row: 2;
+        width: auto !important;
+        margin: 0 16px 12px 0;
+        border-radius: 0 var(--mm-radius-card) var(--mm-radius-card) 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    /* Reading Pane Mode 3: Split Bottom */
+    html.mm-pane-bottom body.task-mail.action-none #layout,
+    html.mm-pane-bottom body.task-mail.action-list #layout {
+        grid-template-rows: var(--mm-topbar-height) minmax(200px, 1fr) minmax(220px, 1fr);
+    }
+
+    html.mm-pane-bottom body.task-mail.action-none #layout-sidebar,
+    html.mm-pane-bottom body.task-mail.action-list #layout-sidebar {
+        grid-row: 2 / 4;
+    }
+
+    html.mm-pane-bottom body.task-mail.action-none #layout-list,
+    html.mm-pane-bottom body.task-mail.action-list #layout-list {
+        grid-column: 2;
+        grid-row: 2;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 16px 6px 0;
+        border-radius: var(--mm-radius-card) var(--mm-radius-card) 8px 8px;
+        border: 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    html.mm-pane-bottom body.task-mail.action-none #layout-content,
+    html.mm-pane-bottom body.task-mail.action-list #layout-content {
+        grid-column: 2;
+        grid-row: 3;
+        width: auto !important;
+        margin: 0 16px 12px 0;
+        border-radius: 8px 8px var(--mm-radius-card) var(--mm-radius-card);
+        border-top: 1px solid var(--mm-border);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    html.mm-pane-bottom #layout-list > .column-resizer {
+        display: none !important;
+    }
+
+    /* Non-mail-list tasks (Compose, Show, Contacts, Settings): Topbar + Left Nav Rail + Surface panels */
+    body:not(.task-login):not(.action-print):not(.task-mail) #layout,
+    body.task-mail:not(.action-none):not(.action-list):not(.action-print) #layout {
+        display: grid;
+        grid-template-rows: var(--mm-topbar-height) minmax(0, 1fr);
+        grid-template-columns: var(--mm-rail-width) auto minmax(0, 1fr);
+    }
+
+    body:not(.task-login):not(.action-print):not(.task-mail) #mm-topbar,
+    body.task-mail:not(.action-none):not(.action-list):not(.action-print) #mm-topbar {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    body:not(.task-login):not(.action-print):not(.task-mail) #layout-menu,
+    body.task-mail:not(.action-none):not(.action-list):not(.action-print) #layout-menu {
+        grid-column: 1;
+        grid-row: 2;
+        width: var(--mm-rail-width) !important;
+        background-color: transparent !important;
+        border-right: 0 !important;
+    }
+
+    body:not(.task-login):not(.action-print) #layout-menu .popover-header {
+        display: none !important;
+    }
+
+    body.task-mail.action-compose #layout {
+        grid-template-columns: var(--mm-rail-width) minmax(0, 1fr) 280px;
+    }
+
+    body.task-mail.action-compose #layout-content {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0 8px 12px 0;
+        border-radius: var(--mm-radius-card);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    body.task-mail.action-compose #layout-sidebar.sidebar-right {
+        grid-column: 3;
+        grid-row: 2;
+        width: 268px !important;
+        min-width: 240px !important;
+        max-width: 280px !important;
+        margin: 0 12px 12px 0;
+        border-radius: var(--mm-radius-card);
+        border: 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    body.task-mail.action-show #layout {
+        grid-template-columns: var(--mm-rail-width) minmax(0, 1fr);
+    }
+
+    body.task-mail.action-show #layout-content {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0 16px 12px 0;
+        border-radius: var(--mm-radius-card);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+}
+
+/* Secondary tasks surface polish (Contacts & Settings) */
+@media screen and (min-width: 1024px) {
+    body.task-addressbook #layout {
+        grid-template-columns: var(--mm-rail-width) 220px minmax(280px, 34%) minmax(0, 1fr);
+    }
+    body.task-addressbook #layout-sidebar {
+        grid-column: 2;
+        grid-row: 2;
+        background: transparent;
+        border-right: 0;
+    }
+    body.task-addressbook #layout-list {
+        grid-column: 3;
+        grid-row: 2;
+        max-width: none;
+        margin: 0 0 12px 0;
+        border-radius: var(--mm-radius-card) 0 0 var(--mm-radius-card);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+    body.task-addressbook #layout-content {
+        grid-column: 4;
+        grid-row: 2;
+        margin: 0 16px 12px 0;
+        border-radius: 0 var(--mm-radius-card) var(--mm-radius-card) 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+
+    body.task-settings #layout {
+        grid-template-columns: var(--mm-rail-width) 220px 260px minmax(0, 1fr);
+    }
+    body.task-settings #layout-sidebar {
+        grid-column: 2;
+        grid-row: 2;
+        background: transparent;
+        border-right: 0;
+    }
+    body.task-settings #layout-list {
+        grid-column: 3;
+        grid-row: 2;
+        max-width: none;
+        min-width: 220px;
+        margin: 0 0 12px 0;
+        border-radius: var(--mm-radius-card) 0 0 var(--mm-radius-card);
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+    body.task-settings #layout-content {
+        grid-column: 4;
+        grid-row: 2;
+        margin: 0 16px 12px 0;
+        border-radius: 0 var(--mm-radius-card) var(--mm-radius-card) 0;
+        background-color: var(--mm-bg-surface);
+        overflow: hidden;
+    }
+    body.task-settings #layout-sidebar + #layout-content {
+        grid-column: 3 / 5;
+        border-radius: var(--mm-radius-card);
+    }
+}
+
+/* ==========================================================================
+   4. Left Sidebar: Compose Button, Folder Pills, Custom Labels, Rail Collapse
+   ========================================================================== */
+
+#layout-sidebar.mm-sidebar {
+    background-color: transparent;
+    border-right: 0;
+    padding: 0 12px 8px 0;
+}
+
+#layout-sidebar.mm-sidebar > .mm-drawer-header {
+    display: none;
+}
+
+.mm-compose-container {
+    padding: 4px 0 14px 12px;
+}
+
+.mm-compose-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    min-width: 142px;
+    padding: 0 24px 0 18px !important;
+    border-radius: 16px;
+    background-color: var(--mm-bg-compose) !important;
+    color: var(--mm-text-compose) !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.2), 0 1px 3px rgba(60, 64, 67, 0.08);
+    transition: box-shadow var(--mm-transition), background-color var(--mm-transition), padding var(--mm-transition), min-width var(--mm-transition);
+}
+
+.mm-compose-btn:hover {
+    background-color: var(--mm-bg-compose-hover) !important;
+    box-shadow: var(--mm-shadow-compose);
+}
+
+.mm-compose-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    content: "\f303";
+    font-size: 1.15rem;
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+/* Folder list pills */
+#mailboxlist.folderlist li {
+    border-bottom: 0 !important;
+    margin: 1px 0;
+}
+
+#mailboxlist.folderlist li.mailbox > a {
+    height: 34px;
+    line-height: 34px;
+    padding: 0 14px 0 20px;
+    border-radius: 0 var(--mm-radius-pill) var(--mm-radius-pill) 0;
+    margin-left: 0;
+    color: var(--mm-text-primary);
+    font-size: 0.875rem;
+    border-left: 0 !important;
+    display: flex;
+    align-items: center;
+    transition: background-color var(--mm-transition), color var(--mm-transition);
+}
+
+@media screen and (min-width: 1024px) {
+    #mailboxlist.folderlist li.mailbox > a {
+        border-radius: var(--mm-radius-pill);
+        margin-left: 12px;
+        padding-left: 16px;
+    }
+}
+
+#mailboxlist.folderlist li.mailbox > a:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+#mailboxlist.folderlist li.mailbox.selected > a {
+    background-color: var(--mm-active-pill) !important;
+    color: var(--mm-active-text) !important;
+    font-weight: 600;
+}
+
+#mailboxlist.folderlist li.mailbox.unread > a {
+    font-weight: 700;
+    padding-right: 44px;
+}
+
+#mailboxlist.folderlist li.mailbox .unreadcount {
+    background: transparent !important;
+    color: var(--mm-text-primary) !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    min-width: auto;
+    padding: 0 4px;
+}
+
+#mailboxlist.folderlist li.mailbox.selected .unreadcount {
+    color: var(--mm-active-text) !important;
+}
+
+/* Folder icons: Inbox, Starred, Sent, Drafts, Junk, Trash, Archive */
+#mailboxlist.folderlist li.mailbox > a::before {
+    width: 22px;
+    text-align: center;
+    margin-right: 12px;
+    font-size: 1.05rem;
+    height: auto !important;
+    line-height: 1 !important;
+    flex-shrink: 0;
+    color: var(--mm-text-secondary);
+}
+
+#mailboxlist.folderlist li.mailbox.selected > a::before {
+    color: var(--mm-active-text);
+}
+
+#mailboxlist.folderlist li.mailbox.starred > a::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f005";
+}
+
+#mailboxlist.folderlist li.mailbox.starred.selected > a::before {
+    font-weight: 900;
+}
+
+#mailboxlist.folderlist li.mailbox.junk > a::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f06a";
+}
+
+#mailboxlist.folderlist li.mailbox.archive > a::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f187";
+}
+
+/* Custom folders displayed as Gmail-like "Labels" with colored circle */
+#mailboxlist.folderlist li.mailbox.mm-custom-label > a::before {
+    content: "" !important;
+    width: 10px;
+    height: 10px !important;
+    border-radius: 50%;
+    background-color: var(--mm-label-color, #1a73e8);
+    display: inline-block;
+    margin-left: 6px;
+    margin-right: 18px;
+}
+
+.mm-folder-manage {
+    padding: 6px 12px 6px 28px;
+}
+
+.mm-folder-actions-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: var(--mm-text-secondary) !important;
+    text-decoration: none !important;
+    padding: 4px 10px;
+    border-radius: var(--mm-radius-pill);
+}
+
+.mm-folder-actions-link:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-folder-actions-link::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f013";
+    font-size: 0.9rem;
+}
+
+/* Sidebar Footer: Quota + Contacts & Settings Links */
+#layout-sidebar .mm-sidebar-footer {
+    height: auto !important;
+    min-height: 0 !important;
+    line-height: normal !important;
+    border-top: 1px solid var(--mm-border) !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column;
+    padding: 8px 0 4px 12px !important;
+    gap: 6px;
+}
+
+.mm-sidebar-links {
+    display: flex;
+    gap: 4px;
+}
+
+.mm-sidebar-link {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--mm-radius-pill);
+    color: var(--mm-text-secondary) !important;
+    text-decoration: none !important;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color var(--mm-transition), color var(--mm-transition);
+}
+
+.mm-sidebar-link:hover {
+    background-color: var(--mm-hover-bg);
+    color: var(--mm-text-primary) !important;
+}
+
+.mm-sidebar-link::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-size: 1rem;
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+.mm-sidebar-link.contacts::before {
+    content: "\f0c0";
+}
+
+.mm-sidebar-link.settings::before {
+    content: "\f013";
+}
+
+/* Collapsed Icon Rail Mode (Desktop ≥ 1024px, ~72px width) */
+@media screen and (min-width: 1024px) {
+    html.mm-sidebar-collapsed #layout-sidebar.mm-sidebar {
+        padding-right: 0;
+        align-items: center;
+    }
+
+    html.mm-sidebar-collapsed .mm-compose-container {
+        padding: 4px 0 14px 0;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    html.mm-sidebar-collapsed .mm-compose-btn {
+        width: 56px;
+        min-width: 56px;
+        padding: 0 !important;
+        justify-content: center;
+    }
+
+    html.mm-sidebar-collapsed .mm-compose-btn .inner {
+        display: none;
+    }
+
+    html.mm-sidebar-collapsed #folderlist-content {
+        width: 100%;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist li.mailbox {
+        display: flex;
+        justify-content: center;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist li.mailbox > a {
+        width: 44px;
+        height: 44px;
+        margin: 2px auto;
+        padding: 0 !important;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 0;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist li.mailbox > a::before {
+        margin: 0 !important;
+        font-size: 1.15rem;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist li.mailbox.mm-custom-label > a::before {
+        width: 12px;
+        height: 12px !important;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist li.mailbox .unreadcount {
+        font-size: 0.65rem;
+        top: 6px;
+        right: 10px;
+        transform: none;
+        background-color: var(--mm-primary) !important;
+        color: #ffffff !important;
+        border-radius: 999px;
+        padding: 1px 4px;
+        line-height: 1.1;
+    }
+
+    html.mm-sidebar-collapsed #mailboxlist.folderlist ul,
+    html.mm-sidebar-collapsed #mailboxlist.folderlist .treetoggle,
+    html.mm-sidebar-collapsed .mm-folder-manage,
+    html.mm-sidebar-collapsed #quotadisplay {
+        display: none !important;
+    }
+
+    html.mm-sidebar-collapsed #layout-sidebar .mm-sidebar-footer {
+        padding: 8px 0 !important;
+        width: 100%;
+        align-items: center;
+    }
+
+    html.mm-sidebar-collapsed .mm-sidebar-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    html.mm-sidebar-collapsed .mm-sidebar-link {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+    }
+
+    html.mm-sidebar-collapsed .mm-sidebar-link .inner {
+        display: none;
+    }
+}
+
+/* Taskmenu Navigation Rail on Contacts / Settings / Compose */
+#layout-menu #taskmenu a {
+    border-radius: 16px;
+    margin: 4px 8px;
+    transition: background-color var(--mm-transition);
+}
+
+#layout-menu #taskmenu a.selected {
+    background-color: var(--mm-active-pill) !important;
+    color: var(--mm-active-text) !important;
+}
+
+/* ==========================================================================
+   5. Message List Toolbar & Gmail Message Rows
+   ========================================================================== */
+
+#messagelist-header.mm-list-toolbar {
+    height: 48px !important;
+    min-height: 48px !important;
+    line-height: 48px !important;
+    padding: 0 12px !important;
+    background-color: var(--mm-bg-surface) !important;
+    border-bottom: 1px solid var(--mm-border) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 8px;
+}
+
+.mm-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mm-select-group {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 2px 0 8px;
+    border-radius: 8px;
+    transition: background-color var(--mm-transition);
+}
+
+.mm-select-group:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-select-checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--mm-primary);
+}
+
+.mm-select-dropdown {
+    width: 22px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mm-text-secondary) !important;
+    text-decoration: none !important;
+}
+
+.mm-select-dropdown .inner {
+    display: none;
+}
+
+.mm-select-dropdown::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f0d7";
+    font-size: 0.8rem;
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+.mm-toolbar-icon {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    line-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--mm-text-secondary) !important;
+    text-decoration: none !important;
+    transition: background-color var(--mm-transition);
+}
+
+.mm-toolbar-icon:hover:not(.disabled) {
+    background-color: var(--mm-hover-bg) !important;
+    color: var(--mm-text-primary) !important;
+}
+
+.mm-toolbar-icon.disabled {
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.mm-toolbar-icon .inner {
+    display: none !important;
+}
+
+.mm-toolbar-icon::before {
+    height: auto !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    float: none !important;
+    font-size: 1rem !important;
+}
+
+.mm-kebab-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f142";
+}
+
+.mm-toolbar-icon.archive::before,
+.mm-archive-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f187";
+}
+
+.mm-toolbar-icon.delete::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f2ed";
+}
+
+.mm-toolbar-icon.markread::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f2b6";
+}
+
+.mm-toolbar-icon.markunread::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f0e0";
+}
+
+.mm-toolbar-icon.move::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f07b";
+}
+
+.mm-bulk-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding-left: 6px;
+    margin-left: 4px;
+    border-left: 1px solid var(--mm-border);
+}
+
+.mm-more-toolbar {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px;
+}
+
+/* Hide auto-injected duplicate selection toggle inside messagelist-header */
+#messagelist-header a.button.selection {
+    display: none !important;
+}
+
+/* Top-Right Pagination ("1–50 dari 1.234" + < >) */
+.mm-top-pagenav {
+    margin-left: auto;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px;
+    height: 36px !important;
+    min-height: 36px !important;
+    line-height: 36px !important;
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    font-weight: 400 !important;
+}
+
+.mm-pagenav-count {
+    font-size: 0.8125rem;
+    color: var(--mm-text-secondary);
+    padding: 0 8px;
+    white-space: nowrap;
+}
+
+.mm-top-pagenav a.prevpage::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f053";
+}
+
+.mm-top-pagenav a.nextpage::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f054";
+}
+
+/* Message List Rows */
+#messagelist-content {
+    position: relative;
+    background-color: var(--mm-bg-surface);
+}
+
+/* Unread vs Read backgrounds */
+.messagelist tbody tr.message {
+    background-color: var(--mm-bg-read);
+    transition: box-shadow 120ms ease, background-color 120ms ease;
+    cursor: pointer;
+}
+
+.messagelist tbody tr.message.unread {
+    background-color: var(--mm-bg-surface);
+}
+
+.messagelist tbody tr.message.selected,
+.messagelist tbody tr.message.selected td {
+    background-color: var(--mm-selected-row) !important;
+    color: var(--mm-text-primary) !important;
+}
+
+/* Star icon instead of red flag */
+.messagelist tr.flagged td,
+.messagelist tr.flagged span.size,
+.messagelist tr.flagged td.subject span.subject a,
+.messagelist tr.flagged td.subject span.date,
+.messagelist tr.flagged td.subject span.fromto {
+    color: inherit;
+}
+
+.messagelist td.flags span.flag > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: background-color var(--mm-transition);
+}
+
+.messagelist td.flags span.flag > span:hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.messagelist td.flags span.unflagged::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    font-style: normal;
+    content: "\f005";
+    color: var(--mm-text-secondary);
+    opacity: 0.55;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.messagelist td.flags span.flagged::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    content: "\f005";
+    color: var(--mm-star-active);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Desktop Single-Line Gmail Row Layout (≥ 768px) */
+@media screen and (min-width: 768px) {
+    .messagelist tbody tr.message {
+        display: flex;
+        align-items: center;
+        min-height: var(--mm-row-height);
+        height: var(--mm-row-height);
+        border-bottom: 1px solid var(--mm-border);
+        padding: 0 8px;
+        position: relative;
+    }
+
+    .messagelist tbody tr.message > td {
+        border-bottom: 0 !important;
+        padding: 0 !important;
+        height: auto;
+        line-height: normal;
+    }
+
+    .messagelist tbody tr.message > td.selection {
+        order: 1;
+        width: 34px;
+        flex-shrink: 0;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .messagelist tbody tr.message > td.selection input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: var(--mm-primary);
+    }
+
+    /* Flatten td.subject and td.flags so flex order gives [Checkbox][Star][Sender][Subject][Clip][Date] */
+    .messagelist tbody tr.message > td.subject,
+    .messagelist tbody tr.message > td.flags {
+        display: contents;
+    }
+
+    .messagelist tbody tr.message > td.flags > span.flag {
+        order: 2;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .messagelist tbody tr.message > td.threads {
+        order: 3;
+        width: 20px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.fromto {
+        order: 4;
+        width: 190px;
+        flex: 0 0 190px;
+        padding: 0 14px 0 4px !important;
+        font-size: 0.875rem !important;
+        color: var(--mm-text-primary) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 1.4;
+    }
+
+    html.mm-pane-right .messagelist tbody tr.message > td.subject > span.fromto {
+        width: 130px;
+        flex: 0 0 130px;
+    }
+
+    .messagelist tbody tr.message.unread > td.subject > span.fromto {
+        font-weight: 700;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.subject {
+        order: 5;
+        flex: 1 1 0%;
+        min-width: 0;
+        width: auto !important;
+        padding-right: 12px;
+        font-size: 0.875rem;
+        color: var(--mm-text-secondary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 1.4;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.subject a {
+        color: var(--mm-text-primary);
+        cursor: pointer;
+    }
+
+    .messagelist tbody tr.message:not(.unread) > td.subject > span.subject a {
+        font-weight: 400;
+        color: var(--mm-text-secondary);
+    }
+
+    .messagelist tbody tr.message.unread > td.subject > span.subject,
+    .messagelist tbody tr.message.unread > td.subject > span.subject a {
+        font-weight: 700;
+        color: var(--mm-text-primary);
+    }
+
+    /* Hide redundant unread dot on desktop since Gmail uses bold + white row background */
+    .messagelist tbody tr.message > td.subject span.msgicon.status:not(.replied):not(.forwarded) {
+        display: none;
+    }
+
+    .messagelist tbody tr.message > td.flags > span.attachment {
+        order: 6;
+        width: 26px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.date,
+    .messagelist tbody tr.message > td.subject > span.size {
+        order: 7;
+        width: 78px;
+        flex-shrink: 0;
+        text-align: right;
+        padding-right: 8px;
+        font-size: 0.78rem !important;
+        color: var(--mm-text-secondary) !important;
+        white-space: nowrap;
+        line-height: 1.4;
+    }
+
+    .messagelist tbody tr.message.unread > td.subject > span.date {
+        font-weight: 700;
+        color: var(--mm-text-primary) !important;
+    }
+
+    /* Hover state: subtle shadow & quick actions replace date */
+    .messagelist tbody tr.message:hover {
+        box-shadow: var(--mm-shadow-hover);
+        z-index: 2;
+    }
+
+    html:not(.touch) .messagelist tbody tr.message:hover > td.subject > span.date,
+    html:not(.touch) .messagelist tbody tr.message:hover > td.subject > span.size {
+        opacity: 0;
+    }
+
+    /* Keyboard focus indicator on row */
+    .messagelist.focus tbody tr.message.focused {
+        box-shadow: inset 3px 0 0 var(--mm-primary);
+    }
+}
+
+/* Hover Quick Actions Bar */
+.listing-hover-menu.mm-hover-actions {
+    height: calc(var(--mm-row-height) - 4px);
+    right: 8px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: var(--mm-radius-pill);
+    background-color: var(--mm-bg-surface);
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    z-index: 5;
+}
+
+.listing-hover-menu.mm-hover-actions a.button {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mm-text-secondary);
+    text-decoration: none;
+    transition: background-color var(--mm-transition), color var(--mm-transition);
+}
+
+.listing-hover-menu.mm-hover-actions a.button:hover {
+    background-color: var(--mm-hover-bg);
+    color: var(--mm-text-primary);
+}
+
+.listing-hover-menu.mm-hover-actions a.button::before {
+    font-family: 'Icons';
+    font-style: normal;
+    font-size: 0.98rem;
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+.listing-hover-menu.mm-hover-actions a.archive::before {
+    font-weight: 900;
+    content: "\f187";
+}
+
+.listing-hover-menu.mm-hover-actions a.delete::before {
+    font-weight: 400;
+    content: "\f2ed";
+}
+
+.listing-hover-menu.mm-hover-actions a.undo::before {
+    font-weight: 900;
+    content: "\f0e2";
+}
+
+.listing-hover-menu.mm-hover-actions a.read::before {
+    font-weight: 400;
+    content: "\f2b6";
+}
+
+.listing-hover-menu.mm-hover-actions a.unread::before {
+    font-weight: 400;
+    content: "\f0e0";
+}
+
+/* ==========================================================================
+   6. Message Reading / Conversation View (message.html & preview iframe)
+   ========================================================================== */
+
+#layout-content > .header.mm-content-toolbar {
+    height: 48px;
+    min-height: 48px;
+    line-height: 48px;
+    padding: 0 12px;
+    background-color: var(--mm-bg-surface);
+    border-bottom: 1px solid var(--mm-border);
+    justify-content: flex-start;
+    align-items: center;
+}
+
+#layout-content > .header.mm-content-toolbar #mailtoolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+#mailtoolbar a.button {
+    border-radius: 50%;
+    transition: background-color var(--mm-transition);
+}
+
+#mailtoolbar a.button:not(.disabled):hover {
+    background-color: var(--mm-hover-bg);
+}
+
+.mm-conversation-container {
+    padding: 20px 28px 32px !important;
+    max-width: 1080px;
+}
+
+#message-header.mm-message-header {
+    margin-bottom: 20px;
+}
+
+#message-header > .subject.mm-subject-heading {
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--mm-text-primary);
+    margin: 0 0 18px 52px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mm-sender-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mm-sender-avatar-wrap {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.mm-sender-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+}
+
+#message-header img.contactphoto.mm-has-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0;
+    object-fit: cover;
+}
+
+.mm-sender-meta .header-summary {
+    font-size: 0.875rem;
+    color: var(--mm-text-secondary);
+}
+
+.mm-sender-meta .header-summary .rcmContactAddress {
+    font-weight: 600;
+    color: var(--mm-text-primary);
+}
+
+.mm-message-card-body {
+    padding-left: 52px;
+}
+
+#message-content .attachmentslist:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: transparent;
+    border: 0;
+    margin-bottom: 16px;
+}
+
+#message-content .attachmentslist li {
+    background-color: var(--mm-bg-app);
+    border: 1px solid var(--mm-border);
+    border-radius: 10px;
+    padding: 2px 10px;
+    transition: background-color var(--mm-transition);
+}
+
+#message-content .attachmentslist li:hover {
+    background-color: var(--mm-active-pill);
+}
+
+/* Reply / Reply all / Forward Pill Buttons below message body */
+.mm-message-reply-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 8px 52px;
+    padding-top: 16px;
+    border-top: 1px solid var(--mm-border);
+}
+
+.mm-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 20px;
+    border: 1px solid #747775;
+    border-radius: var(--mm-radius-pill);
+    background-color: transparent;
+    color: var(--mm-text-secondary) !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background-color var(--mm-transition), border-color var(--mm-transition), color var(--mm-transition);
+}
+
+.mm-pill-btn:hover:not(.disabled) {
+    background-color: var(--mm-hover-bg);
+    color: var(--mm-text-primary) !important;
+    border-color: var(--mm-text-primary);
+}
+
+.mm-pill-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.mm-pill-btn::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    font-style: normal;
+    font-size: 0.9rem;
+    line-height: 1;
+    margin: 0 !important;
+    float: none !important;
+    height: auto !important;
+}
+
+.mm-pill-btn.reply::before {
+    content: "\f3e5";
+}
+
+.mm-pill-btn.reply-all::before {
+    content: "\f122";
+}
+
+.mm-pill-btn.forward::before {
+    content: "\f064";
+}
+
+/* ==========================================================================
+   7. Compose View Styling (Flat fields, Clean Editor Toolbar, Blue Send Pill)
+   ========================================================================== */
+
+.mm-compose-header {
+    background-color: #f2f6fc !important;
+    border-bottom: 1px solid var(--mm-border) !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    line-height: 48px !important;
+    padding: 0 16px !important;
+}
+
+#compose-headers .compose-headers {
+    padding: 4px 16px 0;
+}
+
+#compose-headers .form-group.row {
+    margin: 0;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--mm-border);
+    align-items: center;
+}
+
+#compose-headers .col-form-label {
+    color: var(--mm-text-secondary);
+    font-weight: 400;
+    padding: 6px 8px 6px 0;
+}
+
+#compose-headers .form-control,
+#compose-headers .recipient-input,
+#compose-headers .custom-select {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-left: 0;
+}
+
+#compose-headers .input-group-text {
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--mm-text-secondary);
+    border-radius: 50% !important;
+}
+
+#compose-headers .recipient-input li.recipient {
+    background-color: var(--mm-bg-app);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-pill);
+    padding: 1px 10px;
+}
+
+#composebodycontainer .tox-tinymce {
+    border: 0 !important;
+}
+
+#composebodycontainer .tox .tox-toolbar-overlord,
+#composebodycontainer .tox .tox-toolbar__primary {
+    background-color: var(--mm-bg-app) !important;
+    border-radius: var(--mm-radius-pill);
+    margin: 6px 12px;
+    border: 0 !important;
+}
+
+#composebodycontainer textarea.form-control {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 16px;
+}
+
+.mm-compose-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px !important;
+    border-top: 1px solid var(--mm-border);
+    background-color: var(--mm-bg-surface);
+}
+
+.btn-primary,
+.mm-send-pill {
+    background-color: var(--mm-primary) !important;
+    border-color: var(--mm-primary) !important;
+    color: var(--mm-on-primary) !important;
+    border-radius: var(--mm-radius-pill) !important;
+    padding: 8px 24px !important;
+    font-weight: 500 !important;
+    box-shadow: none;
+    transition: background-color var(--mm-transition), box-shadow var(--mm-transition);
+}
+
+.btn-primary:hover:not(:disabled),
+.mm-send-pill:hover:not(:disabled) {
+    background-color: var(--mm-primary-hover) !important;
+    border-color: var(--mm-primary-hover) !important;
+    box-shadow: 0 1px 3px rgba(11, 87, 208, 0.35);
+}
+
+.mm-compose-footer a.attach::before {
+    font-family: 'Icons';
+    font-weight: 900;
+    content: "\f0c6";
+    font-size: 1.05rem;
+}
+
+.mm-compose-footer-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mm-compose-footer a.discard::before {
+    font-family: 'Icons';
+    font-weight: 400;
+    content: "\f2ed";
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   8. Login Page (Centered White Card, Radius 28px, Outlined Inputs, Blue Pill)
+   ========================================================================== */
+
+body.task-login #layout {
+    background-color: var(--mm-bg-app);
+}
+
+body.task-login #layout-content.mm-login-page {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background-color: var(--mm-bg-app);
+}
+
+.mm-login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--mm-bg-surface);
+    border-radius: 28px;
+    padding: 40px 36px 32px;
+    border: 1px solid var(--mm-border);
+    box-shadow: 0 2px 10px rgba(31, 31, 31, 0.05);
+    text-align: center;
+}
+
+.mm-login-brand img#logo {
+    position: static !important;
+    top: auto !important;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+}
+
+.mm-login-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--mm-text-primary);
+    margin: 0 0 6px;
+}
+
+.mm-login-subtitle {
+    font-size: 0.925rem;
+    color: var(--mm-text-secondary);
+    margin: 0 0 28px;
+}
+
+.mm-login-card #login-form {
+    position: static !important;
+    top: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.mm-login-card #login-form .form-group {
+    margin-bottom: 16px;
+}
+
+.mm-login-card #login-form .input-group {
+    border: 1px solid #747775;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--mm-bg-surface);
+    transition: border-color var(--mm-transition), box-shadow var(--mm-transition);
+}
+
+.mm-login-card #login-form .input-group:focus-within {
+    border-color: var(--mm-primary);
+    box-shadow: 0 0 0 1px var(--mm-primary);
+}
+
+.mm-login-card #login-form .input-group-prepend .input-group-text {
+    background: transparent;
+    border: 0;
+    color: var(--mm-text-secondary);
+    padding: 0 6px 0 14px;
+}
+
+.mm-login-card #login-form .form-control {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    height: 48px;
+    font-size: 1rem;
+    padding: 0 14px 0 6px;
+    color: var(--mm-text-primary);
+}
+
+.mm-login-card #rcmloginsubmit {
+    height: 44px;
+    border-radius: var(--mm-radius-pill) !important;
+    font-size: 0.95rem;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em;
+    margin-top: 8px;
+}
+
+.mm-login-card #login-footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--mm-text-secondary);
+}
+
+/* ==========================================================================
+   9. Responsive Tablet (< 1024px) & Mobile (< 768px): Drawer, Header Search, FAB
+   ========================================================================== */
+
+.mm-mobile-fab {
+    display: none;
+}
+
+@media screen and (max-width: 1023px) {
+    .mm-topbar-start {
+        min-width: auto;
+    }
+
+    .mm-brand-title {
+        display: none;
+    }
+
+    /* Sidebar acts as slide-over Material 3 drawer on < 1024px */
+    body.task-mail.action-none #layout-sidebar.mm-sidebar,
+    body.task-mail.action-list #layout-sidebar.mm-sidebar,
+    body.task-addressbook #layout-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px !important;
+        max-width: 85vw !important;
+        background-color: var(--mm-bg-app) !important;
+        z-index: 300;
+        padding: 12px 12px 12px 0;
+        border-radius: 0 24px 24px 0;
+        box-shadow: var(--mm-shadow-elevated);
+        transform: translateX(-105%);
+        transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+        display: flex !important;
+    }
+
+    html.mm-drawer-open body.task-mail.action-none #layout-sidebar.mm-sidebar,
+    html.mm-drawer-open body.task-mail.action-list #layout-sidebar.mm-sidebar,
+    html.mm-drawer-open body.task-addressbook #layout-sidebar {
+        transform: translateX(0);
+    }
+
+    .mm-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.42);
+        z-index: 290;
+    }
+
+    /* Hide redundant inner back-sidebar button since topbar hamburger controls drawer */
+    #messagelist-header a.back-sidebar-button,
+    #messagelist-header a.task-menu-button {
+        display: none !important;
+    }
+
+    #layout {
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    #layout > div:not(#mm-topbar):not(#layout-sidebar):not(#layout-menu) {
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    #mm-topbar {
+        height: 56px;
+        min-height: 56px;
+        padding: 0 8px;
+        gap: 6px;
+    }
+
+    .mm-brand {
+        display: none;
+    }
+
+    .mm-topbar-center .searchbar {
+        height: 42px;
+        min-height: 42px;
+        line-height: 42px;
+    }
+
+    .mm-settings-btn {
+        display: none !important;
+    }
+
+    /* Hide Elastic's default FAB if present; use our crisp Material 3 FAB */
+    .floating-action-buttons {
+        display: none !important;
+    }
+
+    .mm-mobile-fab {
+        position: fixed;
+        right: 18px;
+        bottom: 20px;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background-color: var(--mm-bg-compose);
+        color: var(--mm-text-compose) !important;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        z-index: 120;
+        transition: transform var(--mm-transition), box-shadow var(--mm-transition);
+    }
+
+    .mm-mobile-fab:active {
+        transform: scale(0.96);
+    }
+
+    .mm-mobile-fab .mm-fab-label {
+        display: none;
+    }
+
+    .mm-mobile-fab .mm-fab-icon::before {
+        font-family: 'Icons';
+        font-weight: 900;
+        content: "\f303";
+        font-size: 1.25rem;
+    }
+
+    /* Single-column 2-line message list on mobile (< 768px):
+       Line 1: Sender + Date
+       Line 2: Subject + Star */
+    .messagelist tbody tr.message {
+        display: flex;
+        align-items: flex-start;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--mm-border);
+        position: relative;
+    }
+
+    .messagelist tbody tr.message > td {
+        border: 0 !important;
+    }
+
+    .messagelist tbody tr.message > td.selection {
+        width: 32px;
+        padding: 4px 6px 0 0 !important;
+        line-height: 1 !important;
+    }
+
+    .messagelist tbody tr.message > td.subject {
+        flex: 1;
+        min-width: 0;
+        padding: 0 !important;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.fromto {
+        flex: 1;
+        padding: 0 8px 0 0 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.35 !important;
+        color: var(--mm-text-primary) !important;
+    }
+
+    .messagelist tbody tr.message.unread > td.subject > span.fromto {
+        font-weight: 700;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.date {
+        font-size: 0.78rem !important;
+        line-height: 1.35 !important;
+        color: var(--mm-text-secondary) !important;
+    }
+
+    .messagelist tbody tr.message > td.subject > span.subject {
+        width: 100%;
+        font-size: 0.875rem !important;
+        line-height: 1.4 !important;
+        padding-right: 32px !important;
+        margin-top: 2px;
+    }
+
+    .messagelist tbody tr.message > td.subject span.msgicon.status {
+        display: none;
+    }
+
+    .messagelist tbody tr.message > td.flags {
+        position: absolute;
+        right: 8px;
+        bottom: 6px;
+        top: auto !important;
+        width: auto;
+        padding: 0 !important;
+    }
+
+    .messagelist tbody tr.message > td.flags .flag {
+        visibility: visible !important;
+    }
+
+    /* Message view adjustments on mobile */
+    .mm-conversation-container {
+        padding: 14px 16px 28px !important;
+    }
+
+    #message-header > .subject.mm-subject-heading,
+    .mm-message-card-body,
+    .mm-message-reply-pills {
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .mm-login-card {
+        padding: 28px 20px 24px;
+        border-radius: 24px;
+    }
+}

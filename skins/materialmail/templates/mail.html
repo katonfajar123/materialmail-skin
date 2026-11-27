@@ -1,0 +1,246 @@
+<roundcube:include file="includes/layout.html" />
+<roundcube:include file="includes/menu.html" />
+
+<h1 class="voice"><roundcube:label name="mail" /></h1>
+
+<!-- Left Sidebar: Compose + Folders + Labels + Bottom Links -->
+<div id="layout-sidebar" class="listbox mm-sidebar" role="navigation" aria-labelledby="aria-label-folderlist">
+	<div class="header mm-drawer-header">
+		<a class="button icon back-list-button" href="#back" aria-label="<roundcube:label name='back' />"><span class="inner"><roundcube:label name="back" /></span></a>
+		<span class="header-title username"><roundcube:object name="username" /></span>
+		<roundcube:button name="folderactions" type="link" title="folderactions" label="actions"
+			class="button icon sidebar-menu" innerclass="inner" data-popup="mailboxoptions-menu" />
+	</div>
+
+	<div class="mm-compose-container">
+		<roundcube:button command="compose" type="link" class="mm-compose-btn compose"
+			label="compose" title="writenewmessage" innerclass="inner" />
+	</div>
+
+	<h2 id="aria-label-folderlist" class="voice"><roundcube:label name="arialabelfolderlist" /></h2>
+	<div id="folderlist-content" class="scroller mm-folder-scroller">
+		<roundcube:object name="mailboxlist" id="mailboxlist" class="treelist listing folderlist" folder_filter="mail" unreadwrap="%s" />
+		<div class="mm-folder-manage">
+			<roundcube:button name="folderactionsbtn" type="link" title="folderactions" label="folderactions"
+				class="mm-folder-actions-link" innerclass="inner" data-popup="mailboxoptions-menu" />
+		</div>
+	</div>
+
+	<div class="footer small mm-sidebar-footer">
+		<roundcube:if condition="env:quota" />
+			<div id="quotadisplay" class="quota-widget hidden">
+				<span class="voice"><roundcube:label name="quota" /></span>
+				<roundcube:object name="quotaDisplay" class="count" display="text" />
+			</div>
+		<roundcube:endif />
+		<nav class="mm-sidebar-links" aria-label="<roundcube:label name='arialabeltasknav' />">
+			<roundcube:button command="addressbook" type="link" class="mm-sidebar-link contacts"
+				label="contacts" title="contacts" innerclass="inner" />
+			<roundcube:button command="settings" type="link" class="mm-sidebar-link settings"
+				label="settings" title="settings" innerclass="inner" />
+		</nav>
+	</div>
+</div>
+
+<!-- Message List Pane -->
+<div id="layout-list" class="listbox selected mm-list-pane">
+	<div id="messagelist-header" class="header mm-list-toolbar">
+		<a class="button icon task-menu-button" href="#menu" aria-label="<roundcube:label name='menu' />"><span class="inner"><roundcube:label name="menu" /></span></a>
+		<a class="button icon back-sidebar-button folders" href="#sidebar" aria-label="<roundcube:label name='mailboxlist' />"><span class="inner"><roundcube:label name="mailboxlist" /></span></a>
+
+		<div class="mm-toolbar-left" role="toolbar" aria-label="<roundcube:label name='arialabeltoolbar' />">
+			<div class="mm-select-group">
+				<input type="checkbox" id="mm-select-all-chk" class="mm-select-checkbox no-bs"
+					aria-label="<roundcube:label name='mm_select_all' />"
+					title="<roundcube:label name='mm_select_all' />" />
+				<a href="#select" class="select mm-select-dropdown" data-popup="listselect-menu"
+					data-toggle-button="list-toggle-button"
+					aria-label="<roundcube:label name='select' />"
+					title="<roundcube:label name='select' />">
+					<span class="inner"><roundcube:label name="select" /></span>
+				</a>
+			</div>
+
+			<roundcube:button command="checkmail" type="link" class="button icon toolbar-button refresh mm-toolbar-icon"
+				label="refresh" title="checkmail" innerclass="inner" />
+
+			<div id="mm-bulk-actions" class="mm-bulk-actions hidden" role="group">
+				<a href="#archive-sel" id="mm-bulk-archive" class="mm-toolbar-icon archive mm-archive-btn" role="button"
+					title="<roundcube:label name='mm_archive' />" aria-label="<roundcube:label name='mm_archive' />"></a>
+				<roundcube:button command="delete" type="link" class="mm-toolbar-icon delete disabled" classAct="mm-toolbar-icon delete"
+					label="delete" title="deletemessage" innerclass="inner" />
+				<roundcube:button command="mark" prop="read" type="link" class="mm-toolbar-icon markread disabled" classAct="mm-toolbar-icon markread"
+					label="markread" title="markmessages" innerclass="inner" />
+				<roundcube:button command="mark" prop="unread" type="link" class="mm-toolbar-icon markunread disabled" classAct="mm-toolbar-icon markunread"
+					label="markunread" title="markmessages" innerclass="inner" />
+				<roundcube:button command="move" type="link" class="mm-toolbar-icon move folder-selector-link disabled" classAct="mm-toolbar-icon move folder-selector-link"
+					label="moveto" title="moveto" innerclass="inner" aria-haspopup="true" />
+			</div>
+
+			<div class="toolbar menu mm-more-toolbar">
+				<roundcube:if condition="env:threads" />
+					<a href="#threads" class="threads disabled mm-toolbar-icon" data-popup="threadselect-menu"
+						title="<roundcube:label name='threads' />" aria-label="<roundcube:label name='threads' />">
+						<span class="inner"><roundcube:label name="threads" /></span>
+					</a>
+				<roundcube:endif />
+				<roundcube:object name="listmenulink" class="options active mm-toolbar-icon" label="options" innerclass="inner" />
+				<a href="#more" id="mm-list-more-btn" class="mm-toolbar-icon mm-kebab-btn" role="button"
+					data-popup="mailboxoptions-menu"
+					title="<roundcube:label name='mm_more_actions' />"
+					aria-label="<roundcube:label name='mm_more_actions' />">
+					<span class="inner"><roundcube:label name="mm_more_actions" /></span>
+				</a>
+				<roundcube:container name="listcontrols" id="listcontrols" />
+			</div>
+		</div>
+
+		<span class="header-title"></span>
+
+		<div class="pagenav menu mm-top-pagenav" role="navigation" aria-label="<roundcube:label name='arialabellistnav' />">
+			<roundcube:object name="messageCountDisplay" class="pagenav-text mm-pagenav-count" aria-live="polite" aria-relevant="text" />
+			<input class="form-control d-none" type="text" size="3" disabled title="<roundcube:label name='currpage' />" />
+			<roundcube:button command="previouspage" type="link" class="prevpage disabled mm-toolbar-icon" classAct="prevpage mm-toolbar-icon"
+				title="previouspage" label="previous" innerclass="inner" />
+			<roundcube:button command="nextpage" type="link" class="nextpage disabled mm-toolbar-icon" classAct="nextpage mm-toolbar-icon"
+				title="nextpage" label="next" innerclass="inner" />
+		</div>
+
+		<a class="button icon toolbar-menu-button" href="#list-menu" aria-label="<roundcube:label name='menu' />"><span class="inner"><roundcube:label name="menu" /></span></a>
+	</div>
+
+	<div id="mm-notification-banner-slot" class="mm-banner-slot"></div>
+
+	<div id="messagelist-content" class="scroller mm-messagelist-scroller" tabindex="-1">
+		<h2 id="aria-label-messagelist" class="voice"><roundcube:label name="arialabelmessagelist" /></h2>
+		<roundcube:object name="messages" id="messagelist" class="listing messagelist sortheader fixedheader withselection"
+			aria-labelledby="aria-label-messagelist" data-list="message_list" data-label-msg="listempty"
+		/>
+	</div>
+
+	<a href="./?_task=mail&amp;_action=compose" id="mm-mobile-fab" class="mm-mobile-fab"
+		data-mm-command="compose"
+		aria-label="<roundcube:label name='writenewmessage' />"
+		title="<roundcube:label name='writenewmessage' />">
+		<span class="mm-fab-icon" aria-hidden="true"></span>
+		<span class="mm-fab-label"><roundcube:label name="compose" /></span>
+	</a>
+</div>
+
+<!-- Message Preview / Conversation Pane -->
+<div id="layout-content" class="mm-content-pane">
+	<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
+	<div class="header mm-content-toolbar" role="toolbar" aria-labelledby="aria-label-toolbar">
+		<a class="button icon back-list-button mm-back-btn" href="#back"
+			data-mm-action="back-to-list"
+			aria-label="<roundcube:label name='back' />"
+			title="<roundcube:label name='back' />">
+			<span class="inner"><roundcube:label name="back" /></span>
+		</a>
+		<span class="header-title"></span>
+		<roundcube:include file="includes/mail-menu.html" />
+	</div>
+	<h2 id="aria-label-mailpreviewframe" class="voice"><roundcube:label name="arialabelmailpreviewframe" /></h2>
+	<div class="iframe-wrapper">
+		<roundcube:object name="contentframe"
+			id="messagecontframe"
+			aria-labelledby="aria-label-mailpreviewframe"
+			src="env:blankpage"
+			title="arialabelmailpreviewframe"
+		/>
+	</div>
+</div>
+
+<!-- Popup Menus -->
+<div id="dragmessage-menu" class="popupmenu">
+	<h3 id="aria-label-dragmessage-menu" class="voice"><roundcube:label name="arialabeldropactionmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-dragmessage-menu">
+		<li role="menuitem"><a href="#move" class="active" role="button" data-mm-drag="move"><roundcube:label name="move" /></a></li>
+		<li role="menuitem"><a href="#copy" class="active" role="button" data-mm-drag="copy"><roundcube:label name="copy" /></a></li>
+	</ul>
+</div>
+
+<div id="mailboxoptions-menu" class="popupmenu">
+	<h3 id="aria-label-mailboxoptions-menu" class="voice"><roundcube:label name="arialabelmailboxmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-mailboxoptions-menu">
+		<roundcube:button command="mark-all-read" type="link-menuitem" label="markallread" class="read disabled" classAct="read active" />
+		<roundcube:button command="expunge" type="link-menuitem" label="compact" class="expunge disabled" classAct="expunge active" />
+		<roundcube:button command="purge" type="link-menuitem" label="empty" class="purge disabled" classAct="purge active" />
+		<roundcube:button command="folders" task="settings" type="link-menuitem" label="managefolders" class="folders disabled" classAct="folders active" />
+		<roundcube:container name="mailboxoptions" id="mailboxoptionsmenu" />
+	</ul>
+</div>
+
+<div id="listselect-menu" class="popupmenu">
+	<h3 id="aria-label-listselect-menu" class="voice"><roundcube:label name="arialabellistselectmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-listselect-menu">
+		<li role="menuitem">
+			<a href="#toggle-selection" id="list-toggle-button" class="selection active" role="button" data-mm-toggle-selection="messagelist">
+				<span class="inner"><roundcube:label name="selection" /></span>
+			</a>
+		</li>
+		<roundcube:button command="select-all" type="link-menuitem" label="all" class="select all disabled" classAct="select all active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="page" label="currpage" class="select page disabled" classAct="select page active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="unread" label="unread" class="select unread disabled" classAct="select unread active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="flagged" label="flagged" class="select flagged disabled" classAct="select flagged active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="invert" label="invert" class="select invert disabled" classAct="select invert active" />
+		<roundcube:button command="select-none" type="link-menuitem" label="none" class="select none disabled" classAct="select none active" />
+	</ul>
+</div>
+
+<div id="threadselect-menu" class="popupmenu">
+	<h3 id="aria-label-threadselectmenu" class="voice"><roundcube:label name="arialabelthreadselectmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-threadselectmenu">
+		<roundcube:button command="expand-unread" type="link-menuitem" label="expand-unread" class="expand unread disabled" classAct="expand unread active" />
+		<roundcube:button command="expand-all" type="link-menuitem" label="expand-all" class="expand all disabled" classAct="expand all active" />
+		<roundcube:button command="collapse-all" type="link-menuitem" label="collapse-all" class="expand none disabled" classAct="expand none active" />
+	</ul>
+</div>
+
+<div id="listoptions-menu" class="popupmenu propform" role="dialog" aria-labelledby="aria-label-listoptions">
+	<h3 id="aria-label-listoptions" class="voice"><roundcube:label name="arialabelmessagelistoptions" /></h3>
+	<roundcube:if condition="!in_array('message_sort_col', (array)config:dont_override)" />
+	<div class="form-group row">
+		<label for="listoptions-sortcol" class="col-form-label col-sm-4"><roundcube:label name="listsorting" /></label>
+		<div class="col-sm-8">
+			<select id="listoptions-sortcol" name="sort_col">
+				<option value=""><roundcube:label name="nonesort" /></option>
+				<option value="arrival"><roundcube:label name="arrival" /></option>
+				<option value="date"><roundcube:label name="sentdate" /></option>
+				<option value="subject"><roundcube:label name="subject" /></option>
+				<option value="fromto"><roundcube:label name="fromto" /></option>
+				<option value="from"><roundcube:label name="from" /></option>
+				<option value="to"><roundcube:label name="to" /></option>
+				<option value="cc"><roundcube:label name="cc" /></option>
+				<option value="size"><roundcube:label name="size" /></option>
+			</select>
+		</div>
+	</div>
+	<roundcube:endif />
+	<roundcube:if condition="!in_array('message_sort_order', (array)config:dont_override)" />
+	<div class="form-group row">
+		<label for="listoptions-sortord" class="col-form-label col-sm-4"><roundcube:label name="listorder" /></label>
+		<div class="col-sm-8">
+			<select id="listoptions-sortord" name="sort_ord">
+				<option value="ASC"><roundcube:label name="asc" /></option>
+				<option value="DESC"><roundcube:label name="desc" /></option>
+			</select>
+		</div>
+	</div>
+	<roundcube:endif />
+	<roundcube:if condition="env:threads" />
+	<div class="form-group row">
+		<label for="listoptions-threads" class="col-form-label col-sm-4"><roundcube:label name="lmode" /></label>
+		<div class="col-sm-8">
+			<select id="listoptions-threads" name="mode">
+				<option value="list"><roundcube:label name="list" /></option>
+				<option value="threads"><roundcube:label name="threads" /></option>
+			</select>
+		</div>
+	</div>
+	<roundcube:endif />
+	<roundcube:container name="listoptions" id="listoptionsmenu" />
+	<roundcube:add_label name="listoptionstitle" />
+</div>
+
+<roundcube:include file="includes/footer.html" />

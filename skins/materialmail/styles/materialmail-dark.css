@@ -1,0 +1,138 @@
+/**
+ * MaterialMail Skin for Roundcube Webmail - Dark Mode (.dark-mode)
+ * Palette: bg #1f1f1f, surface #2d2e30, accent #a8c7fa
+ *
+ * @license GPL-3.0-or-later
+ */
+
+html.dark-mode {
+    --mm-bg-app: #1f1f1f;
+    --mm-bg-surface: #2d2e30;
+    --mm-bg-read: #242527;
+    --mm-bg-search: #303134;
+    --mm-bg-search-focus: #38393c;
+    --mm-bg-compose: #004a77;
+    --mm-bg-compose-hover: #005c94;
+    --mm-text-compose: #c2e7ff;
+    --mm-primary: #a8c7fa;
+    --mm-primary-hover: #c2d7fc;
+    --mm-on-primary: #062e6f;
+    --mm-active-pill: #004a77;
+    --mm-active-text: #d3e3fd;
+    --mm-selected-row: #173a5e;
+    --mm-text-primary: #e3e3e3;
+    --mm-text-secondary: #c4c7c5;
+    --mm-border: #3c4043;
+    --mm-hover-bg: rgba(227, 227, 227, 0.08);
+    --mm-star-active: #fdd663;
+    --mm-shadow-hover: inset 1px 0 0 #444746, inset -1px 0 0 #444746,
+        0 1px 3px 0 rgba(0, 0, 0, 0.45);
+    --mm-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+html.dark-mode body {
+    background-color: var(--mm-bg-app);
+    color: var(--mm-text-primary);
+}
+
+html.dark-mode.iframe body {
+    background-color: var(--mm-bg-surface);
+}
+
+html.dark-mode #logo {
+    opacity: 1;
+}
+
+html.dark-mode #mm-topbar {
+    background-color: var(--mm-bg-app);
+}
+
+html.dark-mode .mm-brand-title {
+    color: var(--mm-text-primary);
+}
+
+html.dark-mode .mm-topbar-center .searchbar {
+    background-color: var(--mm-bg-search);
+    border-color: transparent;
+}
+
+html.dark-mode .mm-topbar-center .searchbar:focus-within,
+html.dark-mode .mm-topbar-center .searchbar.open {
+    background-color: var(--mm-bg-search-focus);
+}
+
+html.dark-mode .mm-topbar-center .mm-search-dropdown,
+html.dark-mode .popupmenu,
+html.dark-mode .popover {
+    background-color: var(--mm-bg-surface) !important;
+    border-color: var(--mm-border) !important;
+    color: var(--mm-text-primary);
+}
+
+html.dark-mode #layout-list,
+html.dark-mode #layout-content {
+    background-color: var(--mm-bg-surface);
+}
+
+html.dark-mode #messagelist-header.mm-list-toolbar,
+html.dark-mode #layout-content > .header.mm-content-toolbar,
+html.dark-mode .mm-compose-footer {
+    background-color: var(--mm-bg-surface) !important;
+    border-color: var(--mm-border) !important;
+}
+
+html.dark-mode .mm-compose-header {
+    background-color: #242527 !important;
+    border-color: var(--mm-border) !important;
+}
+
+html.dark-mode .messagelist tbody tr.message {
+    background-color: var(--mm-bg-read);
+    border-color: var(--mm-border);
+}
+
+html.dark-mode .messagelist tbody tr.message.unread {
+    background-color: var(--mm-bg-surface);
+}
+
+html.dark-mode .messagelist tbody tr.message.selected,
+html.dark-mode .messagelist tbody tr.message.selected td {
+    background-color: var(--mm-selected-row) !important;
+    color: var(--mm-text-primary) !important;
+}
+
+html.dark-mode .listing-hover-menu.mm-hover-actions {
+    background-color: var(--mm-bg-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .mm-pill-btn {
+    border-color: #8e918f;
+    color: var(--mm-text-primary) !important;
+}
+
+html.dark-mode .mm-pill-btn:hover:not(.disabled) {
+    background-color: var(--mm-hover-bg);
+    border-color: var(--mm-primary);
+}
+
+html.dark-mode .mm-login-card {
+    background-color: var(--mm-bg-surface);
+    border-color: var(--mm-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+html.dark-mode .mm-login-card #login-form .input-group {
+    background-color: #242527;
+    border-color: #8e918f;
+}
+
+html.dark-mode .mm-login-card #login-form .input-group:focus-within {
+    border-color: var(--mm-primary);
+    box-shadow: 0 0 0 1px var(--mm-primary);
+}
+
+html.dark-mode #composebodycontainer .tox .tox-toolbar-overlord,
+html.dark-mode #composebodycontainer .tox .tox-toolbar__primary {
+    background-color: #242527 !important;
+}
