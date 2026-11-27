@@ -25,6 +25,8 @@ html.dark-mode {
     --mm-border: #3c4043;
     --mm-hover-bg: rgba(227, 227, 227, 0.08);
     --mm-star-active: #fdd663;
+    --mm-panel-accent: #93d8c9;
+    --mm-panel-tint: #203e39;
     --mm-shadow-hover: inset 1px 0 0 #444746, inset -1px 0 0 #444746,
         0 1px 3px 0 rgba(0, 0, 0, 0.45);
     --mm-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.55);
@@ -135,4 +137,8 @@ html.dark-mode .mm-login-card #login-form .input-group:focus-within {
 html.dark-mode #composebodycontainer .tox .tox-toolbar-overlord,
 html.dark-mode #composebodycontainer .tox .tox-toolbar__primary {
     background-color: #242527 !important;
+}
+
+html.dark-mode #composebodycontainer .tox .tox-toolbar__primary {
+    color-scheme: dark;
 }

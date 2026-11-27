@@ -1,8 +1,8 @@
 /**
  * MaterialMail Skin - Early Head Initialization (CSP-safe, prevents FOUC)
  *
- * Applies dark-mode, sidebar rail state, list density, and reading pane classes
- * synchronously on <html> before body paint.
+ * Applies dark-mode, sidebar rail state, list density, reading pane, inbox tabs,
+ * and embedded compose modal/inline classes synchronously on <html> before body paint.
  *
  * @license GPL-3.0-or-later
  */
@@ -11,7 +11,14 @@
 
     var root = document.documentElement;
 
-    // 1. Dark mode check (compatible with Elastic cookie & OS preference)
+    // The frame attribute persists through Roundcube's compose session redirect.
+    var frame = window.frameElement;
+    var mode = frame && frame.getAttribute('data-mm-compose-frame');
+    if (mode === 'modal' || mode === 'inline') {
+        root.classList.add('mm-embed-' + mode);
+    }
+
+    // 2. Dark mode check (compatible with Elastic cookie & OS preference)
     try {
         var cookie = document.cookie || '';
         var isDark = cookie.indexOf('colorMode=dark') > -1
@@ -26,7 +33,7 @@
         // Ignore storage/cookie restrictions
     }
 
-    // 2. Restore cached UI state (sidebar collapse, density, reading pane)
+    // 3. Restore cached UI state (sidebar collapse, density, reading pane, inbox tabs)
     try {
         var collapsed = window.localStorage.getItem('materialmail.sidebar_collapsed');
         if (collapsed === '1') {
@@ -45,6 +52,11 @@
             root.classList.add('mm-pane-' + pane);
         } else {
             root.classList.add('mm-pane-no_split');
+        }
+
+        var showTabs = window.localStorage.getItem('materialmail.inbox_tabs');
+        if (showTabs === '0') {
+            root.classList.add('mm-hide-inbox-tabs');
         }
     } catch (e) {
         root.classList.add('mm-density-default');

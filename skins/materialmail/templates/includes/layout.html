@@ -10,6 +10,7 @@
 <roundcube:add_label name="browse" />
 <roundcube:add_label name="choosefile" />
 <roundcube:add_label name="choosefiles" />
+<roundcube:add_label name="inbox" />
 <roundcube:add_label name="mm_toggle_sidebar" />
 <roundcube:add_label name="mm_expand_sidebar" />
 <roundcube:add_label name="mm_collapse_sidebar" />
@@ -25,6 +26,30 @@
 <roundcube:add_label name="mm_more_actions" />
 <roundcube:add_label name="mm_select_all" />
 <roundcube:add_label name="mm_range_of_total" />
+<roundcube:add_label name="mm_quick_settings" />
+<roundcube:add_label name="mm_see_all_settings" />
+<roundcube:add_label name="mm_back_to_mail" />
+<roundcube:add_label name="mm_new_message" />
+<roundcube:add_label name="mm_compose_options" />
+<roundcube:add_label name="mm_compose_short" />
+<roundcube:add_label name="mm_greeting" />
+<roundcube:add_label name="mm_other_accounts" />
+<roundcube:add_label name="mm_add_account" />
+<roundcube:add_label name="mm_switching_to" />
+<roundcube:add_label name="mm_switch_finish_draft" />
+<roundcube:add_label name="mm_active_badge" />
+<roundcube:add_label name="mm_more_folders" />
+<roundcube:add_label name="mm_less_folders" />
+<roundcube:add_label name="mm_create_label" />
+<roundcube:add_label name="mm_manage_labels" />
+<roundcube:add_label name="mm_toggle_formatting" />
+<roundcube:add_label name="mm_insert_link" />
+<roundcube:add_label name="mm_insert_image" />
+<roundcube:add_label name="mm_insert_emoji" />
+<roundcube:add_label name="mm_minimize" />
+<roundcube:add_label name="mm_expand_full" />
+<roundcube:add_label name="mm_popout_compose" />
+<roundcube:add_label name="mm_show_quoted" />
 <roundcube:object name="doctype" value="html5" />
 <roundcube:if condition="!env:framed || env:extwin" />
 <html>
@@ -128,10 +153,26 @@
 							</div>
 						</div>
 						<span class="mm-search-anchor" aria-hidden="true"></span>
+					<roundcube:elseif condition="env:task != 'addressbook'" />
+						<div class="searchbar menu mm-searchbar mm-global-searchbar">
+							<form id="mm-global-search-form" action="./" method="get" role="search">
+								<input type="hidden" name="_task" value="mail" />
+								<input type="text" id="mm-global-search-input" name="_q" class="no-bs"
+									placeholder="<roundcube:label name='mm_search_mail' />"
+									aria-label="<roundcube:label name='mm_search_mail' />" />
+							</form>
+						</div>
 					<roundcube:endif />
 				</div>
 
 				<div class="mm-topbar-end">
+					<button type="button" class="mm-icon-btn mm-help-btn" data-mm-ui="about_dialog"
+						aria-label="<roundcube:label name='mm_help' />"
+						title="<roundcube:label name='mm_help' />"></button>
+					<button type="button" id="mm-quick-settings-btn" class="mm-icon-btn mm-settings-btn"
+						aria-label="<roundcube:label name='mm_quick_settings' />"
+						title="<roundcube:label name='mm_quick_settings' />"
+						aria-expanded="false" aria-controls="mm-quick-settings-drawer"></button>
 					<roundcube:if condition="config:dark_mode_support" />
 						<roundcube:add_label name="darkmode" />
 						<roundcube:add_label name="lightmode" />
@@ -139,40 +180,140 @@
 							aria-label="<roundcube:label name='darkmode' />"
 							title="<roundcube:label name='darkmode' />"></button>
 					<roundcube:endif />
-					<roundcube:button command="settings" type="link" class="mm-icon-btn mm-settings-btn"
-						label="settings" title="settings" innerclass="inner" />
 					<a href="#account" id="mm-user-btn" class="mm-user-avatar-btn" role="button"
 						data-popup="mm-user-menu" aria-haspopup="true" aria-expanded="false"
 						aria-label="<roundcube:label name='mm_account_menu' />"
 						title="<roundcube:object name='username' />">
-						<span id="mm-user-initial" class="mm-avatar-circle" data-username="<roundcube:object name='username' />">U</span>
+						<span class="mm-avatar-ring">
+							<span id="mm-user-initial" class="mm-avatar-circle" data-username="<roundcube:object name='username' />">U</span>
+						</span>
 					</a>
 				</div>
 			</header>
 
-			<div id="mm-user-menu" class="popupmenu mm-account-popup">
-				<div class="mm-account-card">
-					<span class="mm-avatar-circle mm-avatar-lg" data-username="<roundcube:object name='username' />">U</span>
-					<div class="mm-account-info">
-						<span class="mm-account-email"><roundcube:object name="username" /></span>
+			<!-- Quick settings -->
+			<aside id="mm-quick-settings-drawer" class="mm-quick-drawer hidden" aria-label="<roundcube:label name='mm_quick_settings' />">
+				<div class="mm-quick-drawer-header">
+					<h2 class="mm-quick-drawer-title"><roundcube:label name="mm_quick_settings" /></h2>
+					<button type="button" id="mm-quick-settings-close" class="mm-icon-btn mm-close-btn"
+						aria-label="<roundcube:label name='close' />" title="<roundcube:label name='close' />"></button>
+				</div>
+				<div class="mm-quick-drawer-cta">
+					<a href="./?_task=settings" class="mm-see-all-settings-btn"><roundcube:label name="mm_see_all_settings" /></a>
+				</div>
+				<div class="mm-quick-drawer-body">
+					<div class="mm-quick-section">
+						<div class="mm-quick-section-title"><roundcube:label name="mm_density" /></div>
+						<div class="mm-quick-radio-list" role="group" aria-label="<roundcube:label name='mm_density' />">
+							<button type="button" class="mm-quick-radio-item" data-mm-set-density="default">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_density_default" /></span>
+								<span class="mm-mini-card mm-mini-density-default" aria-hidden="true"><i></i><i></i></span>
+							</button>
+							<button type="button" class="mm-quick-radio-item" data-mm-set-density="comfortable">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_density_comfortable" /></span>
+								<span class="mm-mini-card mm-mini-density-comfortable" aria-hidden="true"><i></i><i></i></span>
+							</button>
+							<button type="button" class="mm-quick-radio-item" data-mm-set-density="compact">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_density_compact" /></span>
+								<span class="mm-mini-card mm-mini-density-compact" aria-hidden="true"><i></i><i></i><i></i></span>
+							</button>
+						</div>
+					</div>
+
+					<roundcube:if condition="config:dark_mode_support" />
+					<div class="mm-quick-section">
+						<div class="mm-quick-section-title"><roundcube:label name="mm_appearance" /></div>
+						<div class="mm-quick-choice-grid">
+							<button type="button" class="mm-quick-theme-card" data-mm-set-theme="light">
+								<span class="mm-preview-box mm-preview-light" aria-hidden="true"></span>
+								<span><roundcube:label name="mm_theme_light" /></span>
+							</button>
+							<button type="button" class="mm-quick-theme-card" data-mm-set-theme="dark">
+								<span class="mm-preview-box mm-preview-dark" aria-hidden="true"></span>
+								<span><roundcube:label name="mm_theme_dark" /></span>
+							</button>
+						</div>
+					</div>
+					<roundcube:endif />
+
+					<div class="mm-quick-section">
+						<div class="mm-quick-section-title"><roundcube:label name="mm_reading_pane" /></div>
+						<div class="mm-quick-radio-list" role="group" aria-label="<roundcube:label name='mm_reading_pane' />">
+							<button type="button" class="mm-quick-radio-item" data-mm-set-pane="no_split">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_pane_no_split" /></span>
+								<span class="mm-mini-pane mm-mini-nosplit" aria-hidden="true"></span>
+							</button>
+							<button type="button" class="mm-quick-radio-item" data-mm-set-pane="right">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_pane_right" /></span>
+								<span class="mm-mini-pane mm-mini-right" aria-hidden="true"></span>
+							</button>
+							<button type="button" class="mm-quick-radio-item" data-mm-set-pane="bottom">
+								<span class="mm-radio-dot" aria-hidden="true"></span>
+								<span class="mm-radio-label"><roundcube:label name="mm_pane_bottom" /></span>
+								<span class="mm-mini-pane mm-mini-bottom" aria-hidden="true"></span>
+							</button>
+						</div>
+					</div>
+
+					<div class="mm-quick-section">
+						<div class="mm-quick-section-title"><roundcube:label name="mm_inbox_tabs" /></div>
+						<label class="mm-quick-toggle-row" for="mm-toggle-inbox-tabs">
+							<input type="checkbox" id="mm-toggle-inbox-tabs" class="no-bs mm-native-chk" checked />
+							<span><roundcube:label name="mm_show_inbox_tabs" /></span>
+						</label>
 					</div>
 				</div>
-				<ul class="menu listing iconized" role="menu" aria-label="<roundcube:label name='mm_account_menu' />">
-					<roundcube:button type="link-menuitem" command="settings" label="settings" class="settings active" />
-					<roundcube:if condition="config:dark_mode_support" />
-						<li role="menuitem">
-							<a href="#theme" id="mm-menu-theme-toggle" class="theme dark active" role="button">
-								<span class="inner"><roundcube:label name="darkmode" /></span>
-							</a>
-						</li>
-					<roundcube:endif />
-					<li role="menuitem">
-						<a href="#about" class="about active" role="button" data-mm-ui="about_dialog">
-							<span class="inner"><roundcube:label name="about" /></span>
-						</a>
-					</li>
-					<roundcube:button type="link-menuitem" command="logout" label="logout" class="logout active" />
-				</ul>
+			</aside>
+
+			<!-- Profile and mailbox switcher -->
+			<div id="mm-user-menu" class="popupmenu mm-account-popup">
+				<div class="mm-account-popup-topbar">
+					<span id="mm-acc-current-email" class="mm-acc-top-email"><roundcube:object name="username" /></span>
+				</div>
+				<div class="mm-account-hero">
+					<span id="mm-acc-avatar-lg" class="mm-avatar-circle mm-avatar-xl" data-username="<roundcube:object name='username' />">U</span>
+					<div id="mm-acc-greeting" class="mm-acc-greeting"><roundcube:object name="username" /></div>
+					<a href="./?_task=settings&_action=identities" class="mm-manage-account-pill active">
+						<roundcube:label name="mm_manage_account" />
+					</a>
+				</div>
+
+				<div class="mm-switcher-surface">
+					<div id="mm-account-switcher-section" class="mm-switcher-section">
+						<ul id="mm-account-switcher-list" class="mm-switcher-list" aria-label="<roundcube:label name='mm_other_accounts' />"></ul>
+					</div>
+					<a href="./?_task=settings&_action=identities" id="mm-add-account-link" class="mm-switcher-action-row active">
+						<span class="mm-switcher-icon-circle mm-add-acc-icon" aria-hidden="true"></span>
+						<span class="mm-switcher-action-text"><roundcube:label name="mm_add_account" /></span>
+					</a>
+				</div>
+
+				<div class="mm-account-popup-footer">
+					<a href="#logout" id="mm-logout-btn" class="mm-signout-pill" role="button">
+						<span class="mm-signout-icon" aria-hidden="true"></span>
+						<span><roundcube:label name="logout" /></span>
+					</a>
+				</div>
 			</div>
+
+			<!-- Floating Compose Window Dock (Desktop Gmail Modal/Card) -->
+			<div id="mm-compose-dock" class="mm-compose-dock hidden">
+                <section class="mm-dock-window" role="dialog" aria-labelledby="mm-dock-title">
+                    <header class="mm-dock-header">
+                        <h2 id="mm-dock-title" class="mm-dock-title"><roundcube:label name="mm_new_message" /></h2>
+                        <div class="mm-dock-controls">
+                            <button type="button" class="mm-icon-btn mm-dock-min" aria-expanded="true" aria-controls="mm-dock-frame" aria-label="<roundcube:label name='mm_minimize' />" title="<roundcube:label name='mm_minimize' />"></button>
+                            <button type="button" class="mm-icon-btn mm-dock-max" aria-pressed="false" aria-label="<roundcube:label name='mm_expand_full' />" title="<roundcube:label name='mm_expand_full' />"></button>
+                            <button type="button" class="mm-icon-btn mm-close-btn mm-dock-close" aria-label="<roundcube:label name='close' />" title="<roundcube:label name='close' />"></button>
+                        </div>
+                    </header>
+                    <iframe id="mm-dock-frame" class="mm-dock-frame" data-mm-compose-frame="modal" title="<roundcube:label name='mm_new_message' />" src="about:blank"></iframe>
+                </section>
+            </div>
 		<roundcube:endif />
 	<roundcube:endif />

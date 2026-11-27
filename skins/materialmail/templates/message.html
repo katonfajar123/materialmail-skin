@@ -17,14 +17,21 @@
 	<roundcube:endif />
 	<div class="content frame-content mm-conversation-container" role="main">
 		<div id="message-header" class="mm-message-header">
-			<h2 class="subject mm-subject-heading">
-				<span class="voice"><roundcube:label name="subject" />: </span>
-				<roundcube:object name="messageHeaders" valueOf="subject" />
-				<roundcube:if condition="!env:message_context && !env:extwin" />
-					<roundcube:button command="extwin" type="link" class="extwin" innerClass="inner"
-						label="openinextwin" title="openinextwin" data-hidden="small" />
-				<roundcube:endif />
-			</h2>
+			<div class="mm-subject-row">
+				<h2 class="subject mm-subject-heading">
+					<span class="voice"><roundcube:label name="subject" />: </span>
+					<roundcube:object name="messageHeaders" valueOf="subject" />
+					<span id="mm-msg-folder-chip" class="mm-folder-chip"><roundcube:label name="inbox" /></span>
+				</h2>
+				<div class="mm-subject-actions">
+					<roundcube:button command="print" type="link" class="mm-icon-btn mm-msg-print-btn" innerClass="inner"
+						label="printmessage" title="printmessage" data-hidden="small" />
+					<roundcube:if condition="!env:message_context && !env:extwin" />
+						<roundcube:button command="extwin" type="link" class="mm-icon-btn mm-msg-extwin-btn extwin" innerClass="inner"
+							label="openinextwin" title="openinextwin" data-hidden="small" />
+					<roundcube:endif />
+				</div>
+			</div>
 			<div class="header mm-sender-row">
 				<div class="mm-sender-avatar-wrap">
 					<span id="mm-sender-avatar" class="mm-avatar-circle mm-sender-avatar" aria-hidden="true"></span>
@@ -49,6 +56,10 @@
 						<roundcube:container name="headerlinks" id="header-links" />
 					</div>
 				</div>
+				<div class="mm-sender-quick-actions">
+					<roundcube:button command="reply" type="link" class="mm-icon-btn mm-quick-reply-icon reply"
+						label="reply" title="replytomessage" innerclass="inner" data-mm-inline-reply="reply" />
+				</div>
 			</div>
 		</div>
 
@@ -64,13 +75,21 @@
 			</div>
 		</div>
 
-		<div class="mm-message-reply-pills" role="group" aria-label="<roundcube:label name='arialabeltoolbar' />">
+		<div id="mm-reply-pills-bar" class="mm-message-reply-pills" role="group" aria-label="<roundcube:label name='arialabeltoolbar' />">
 			<roundcube:button command="reply" type="link" class="mm-pill-btn reply disabled" classAct="mm-pill-btn reply"
-				label="reply" title="replytomessage" innerclass="inner" />
+				label="reply" title="replytomessage" innerclass="inner" data-mm-inline-reply="reply" />
 			<roundcube:button command="reply-all" type="link" class="mm-pill-btn reply-all disabled" classAct="mm-pill-btn reply-all"
-				label="replyall" title="replytoallmessage" innerclass="inner" />
+				label="replyall" title="replytoallmessage" innerclass="inner" data-mm-inline-reply="reply-all" />
 			<roundcube:button command="forward" type="link" class="mm-pill-btn forward disabled" classAct="mm-pill-btn forward"
-				label="forward" title="forwardmessage" innerclass="inner" />
+				label="forward" title="forwardmessage" innerclass="inner" data-mm-inline-reply="forward" />
+		</div>
+
+		<!-- Gmail-style Inline Embedded Reply Box (Screenshot 5) -->
+		<div id="mm-inline-reply-wrap" class="mm-inline-reply-wrap hidden">
+			<span id="mm-inline-reply-avatar" class="mm-avatar-circle mm-sender-avatar" data-username="<roundcube:object name='username' />">U</span>
+			<div class="mm-inline-reply-card">
+				<iframe id="mm-inline-reply-frame" data-mm-compose-frame="inline" class="mm-inline-reply-frame" title="<roundcube:label name='reply' />" src="about:blank"></iframe>
+			</div>
 		</div>
 	</div>
 </div>

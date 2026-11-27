@@ -9,11 +9,12 @@
 
 <h1 class="voice"><roundcube:label name="compose" /></h1>
 
-<!-- Compose options and attachments sidebar -->
+<!-- Collapsible Delivery Options & Attachments Drawer -->
 <div id="layout-sidebar" class="listbox sidebar-right mm-compose-sidebar">
-	<div class="header">
-		<a class="button icon back-content-button" href="#content" data-hidden="big" aria-label="<roundcube:label name='back' />"><span class="inner"><roundcube:label name="back" /></span></a>
+	<div class="header mm-compose-sidebar-header">
 		<span class="header-title all-sizes"><roundcube:label name="optionsandattachments" /></span>
+		<button type="button" class="mm-icon-btn mm-close-btn" data-mm-toggle-compose-opts="close"
+			aria-label="<roundcube:label name='close' />" title="<roundcube:label name='close' />"></button>
 	</div>
 	<div class="scroller">
 		<div id="compose-attachments" class="file-upload" role="region" aria-labelledby="aria-label-compose-attachments">
@@ -30,38 +31,38 @@
 			<roundcube:container name="composeoptions" id="compose-options" />
 			<roundcube:if condition="!in_array('mdn_default', (array)config:dont_override)" />
 			<div class="form-group row form-check">
-				<label for="compose-mdn" class="col-form-label col-6"><roundcube:label name="returnreceipt" /></label>
-				<div class="col-6 form-check">
+				<label for="compose-mdn" class="col-form-label col-7"><roundcube:label name="returnreceipt" /></label>
+				<div class="col-5 form-check">
 					<roundcube:object name="mdnCheckBox" id="compose-mdn" noform="true" tabindex="2" class="form-check-input" />
 				</div>
 			</div>
 			<roundcube:endif />
 			<roundcube:if condition="!in_array('dsn_default', (array)config:dont_override)" />
 			<div class="form-group row form-check">
-				<label for="compose-dsn" class="col-form-label col-6"><roundcube:label name="dsn" /></label>
-				<div class="col-6 form-check">
+				<label for="compose-dsn" class="col-form-label col-7"><roundcube:label name="dsn" /></label>
+				<div class="col-5 form-check">
 					<roundcube:object name="dsnCheckBox" id="compose-dsn" noform="true" tabindex="2" class="form-check-input" />
 				</div>
 			</div>
 			<roundcube:endif />
 			<roundcube:if condition="!in_array('keep_formatting_default', (array)config:dont_override)" />
 			<div class="form-group row form-check">
-				<label for="compose-keep-formatting" class="col-form-label col-6"><roundcube:label name="keepformatting" /></label>
-				<div class="col-6 form-check">
+				<label for="compose-keep-formatting" class="col-form-label col-7"><roundcube:label name="keepformatting" /></label>
+				<div class="col-5 form-check">
 					<roundcube:object name="keepFormattingCheckBox" id="compose-keep-formatting" noform="true" tabindex="2" class="form-check-input" />
 				</div>
 			</div>
 			<roundcube:endif />
 			<div class="form-group row">
-				<label for="compose-priority" class="col-form-label col-6"><roundcube:label name="priority" /></label>
-				<div class="col-6">
+				<label for="compose-priority" class="col-form-label col-5"><roundcube:label name="priority" /></label>
+				<div class="col-7">
 					<roundcube:object name="prioritySelector" id="compose-priority" noform="true" tabindex="2" class="custom-select" />
 				</div>
 			</div>
 			<roundcube:if condition="!config:no_save_sent_messages" />
 			<div class="form-group row">
-				<label for="compose-store-target" class="col-form-label col-6"><roundcube:label name="savesentmessagein" /></label>
-				<div class="col-6">
+				<label for="compose-store-target" class="col-form-label col-5"><roundcube:label name="savesentmessagein" /></label>
+				<div class="col-7">
 					<roundcube:object name="storetarget" id="compose-store-target" noform="true" tabindex="2" class="custom-select" />
 				</div>
 			</div>
@@ -70,59 +71,43 @@
 	</div>
 </div>
 
-<div id="layout-content" class="listbox selected mm-compose-main" role="main">
+<!-- Composer -->
+<div id="layout-content" class="listbox selected no-navbar mm-compose-main" role="main">
 	<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
 	<div class="header mm-compose-header">
 		<a class="button icon task-menu-button" href="#menu" aria-label="<roundcube:label name='menu' />"><span class="inner"><roundcube:label name="menu" /></span></a>
-		<span class="header-title"><roundcube:label name="writenewmessage" /></span>
-		<div id="composestatusbar" class="position-absolute"></div>
-		<div id="messagetoolbar" class="toolbar menu" role="toolbar" aria-labelledby="aria-label-toolbar">
-			<a class="options" href="#options" data-mm-ui="show_sidebar" data-hidden="big" aria-label="<roundcube:label name='optionsandattachments' />">
-				<span class="inner"><roundcube:label name="optionsandattachments" /></span>
-			</a>
-			<roundcube:button command="savedraft" type="link" class="save draft disabled" classAct="save draft"
-				label="save" title="savemessage" tabindex="2" innerclass="inner" data-content-button="true" />
-			<span class="spacer"></span>
-			<a href="#attach" id="rcmbtn-addattachment" class="button attach" role="button"
-				title="<roundcube:label name='addattachment' />" aria-label="<roundcube:label name='addattachment' />"
-				data-hidden="small" data-mm-upload="uploadform" tabindex="2">
-				<span class="inner"><roundcube:label name="attach" /></span>
-			</a>
-			<roundcube:button command="insert-sig" type="link" class="signature disabled" classAct="signature"
-				label="signature" title="insertsignature" tabindex="2" innerclass="inner" />
-			<a href="#responses" class="responses" title="<roundcube:label name='insertresponse' />" aria-label="<roundcube:label name='insertresponse' />" unselectable="on" tabindex="2" data-popup="responses-menu">
-				<span class="inner"><roundcube:label name="responses" /></span>
-			</a>
-			<roundcube:if condition="!empty(env:spell_langs)" />
-			<span class="dropbutton">
-				<roundcube:button command="spellcheck" type="link" class="spellcheck disabled"
-					classAct="spellcheck" classSel="button spellcheck pressed"
-					label="spellcheck" title="checkspelling" tabindex="2" innerclass="inner" />
-				<a href="#languages" class="dropdown" tabindex="2" data-popup="spell-menu" aria-label="<roundcube:label name='language' />">
-					<span class="inner"><roundcube:label name="language" /></span>
-				</a>
-			</span>
-			<roundcube:endif />
-			<span class="dropbutton d-none">
-				<roundcube:button command="compose-encrypted" type="link" class="encrypt disabled"
-					classAct="encrypt" classSel="encrypt selected" innerclass="inner"
-					label="encrypt" title="encryptmessagemailvelope" tabindex="2" />
-				<a href="#encryption" id="encryption-menu-button" class="dropdown" tabindex="2" data-popup="encryption-menu" aria-label="<roundcube:label name='encryptmessagemailvelope' />">
-					<span class="inner"><roundcube:label name="encryptmessagemailvelope" /></span>
-				</a>
-			</span>
-			<roundcube:container name="toolbar" id="compose-toolbar" />
+		<roundcube:if condition="!env:extwin && !env:framed" />
+			<a href="#back-mail" id="mm-compose-back" class="mm-icon-btn mm-compose-back-btn" role="button"
+				title="<roundcube:label name='mm_back_to_mail' />"
+				aria-label="<roundcube:label name='mm_back_to_mail' />"></a>
+		<roundcube:endif />
+		<span id="mm-compose-title" class="header-title mm-compose-title"><roundcube:label name="mm_new_message" /></span>
+		<div id="composestatusbar" class="mm-compose-statusbar"></div>
+		<div class="mm-compose-window-controls">
+			<button type="button" id="mm-compose-popout-full" class="mm-win-btn mm-win-popout d-none"
+				title="<roundcube:label name='mm_popout_compose' />"
+				aria-label="<roundcube:label name='mm_popout_compose' />"></button>
+			<button type="button" id="mm-compose-options-top" class="mm-compose-opts-pill" data-mm-toggle-compose-opts="toggle"
+				aria-expanded="false" aria-controls="layout-sidebar"
+				title="<roundcube:label name='mm_compose_options' />"
+				aria-label="<roundcube:label name='mm_compose_options' />">
+				<span class="mm-opts-gear" aria-hidden="true"></span>
+				<span id="mm-attach-count-badge" class="mm-opts-badge hidden">0</span>
+			</button>
 		</div>
 	</div>
+
 	<div id="compose-content" class="formcontainer content mm-compose-form">
 		<roundcube:object name="composeFormHead" role="main" class="formcontent scroller" />
-		<roundcube:object name="composeObjects" id="compose-objects" class="mb-3" />
+		<roundcube:object name="composeObjects" id="compose-objects" class="mb-2" />
+
+		<!-- Message headers -->
 		<div id="compose-headers" role="region" aria-labelledby="aria-label-composeheaders">
 			<h2 id="aria-label-composeheaders" class="voice"><roundcube:label name="arialabelmessageheaders" /></h2>
 			<div class="compose-headers">
-				<div id="compose_from" class="form-group row">
-					<label for="_from" class="col-2 col-form-label"><roundcube:label name="from" /></label>
-					<div class="col-10">
+				<div id="compose_from" class="form-group row mm-header-row">
+					<label for="_from" class="mm-hdr-label col-form-label"><roundcube:label name="from" /></label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="from" id="_from" form="form" tabindex="1" class="form-control" />
 							<span class="input-group-append">
@@ -131,11 +116,15 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_to" class="form-group row">
-					<label for="_to" class="col-2 col-form-label"><roundcube:label name="to" /></label>
-					<div class="col-10">
+				<div id="compose_to" class="form-group row mm-header-row">
+					<label for="_to" class="mm-hdr-label col-form-label"><roundcube:label name="to" /></label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="to" id="_to" form="form" tabindex="1" aria-required="true" data-recipient-input="true" />
+							<span class="input-group-append mm-cc-inline-btns">
+								<button type="button" class="mm-cc-link" data-mm-show-header="cc">Cc</button>
+								<button type="button" class="mm-cc-link" data-mm-show-header="bcc">Bcc</button>
+							</span>
 							<span class="input-group-append">
 								<a href="#add-contact" data-mm-recipient="to" class="input-group-text icon add recipient" title="<roundcube:label name="addcontact" />" aria-label="<roundcube:label name="addcontact" />" tabindex="1"><span class="inner"><roundcube:label name="addcontact" /></span></a>
 							</span>
@@ -145,9 +134,9 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_cc" class="hidden form-group row">
-					<label for="_cc" class="col-2 col-form-label"><roundcube:label name="cc" /></label>
-					<div class="col-10">
+				<div id="compose_cc" class="hidden form-group row mm-header-row">
+					<label for="_cc" class="mm-hdr-label col-form-label">Cc</label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="cc" id="_cc" form="form" tabindex="1" data-recipient-input="true" />
 							<span class="input-group-append">
@@ -159,9 +148,9 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_bcc" class="hidden form-group row">
-					<label for="_bcc" class="col-2 col-form-label"><roundcube:label name="bcc" /></label>
-					<div class="col-10">
+				<div id="compose_bcc" class="hidden form-group row mm-header-row">
+					<label for="_bcc" class="mm-hdr-label col-form-label">Bcc</label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="bcc" id="_bcc" form="form" tabindex="1" data-recipient-input="true" />
 							<span class="input-group-append">
@@ -173,9 +162,9 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_replyto" class="hidden form-group row">
-					<label for="_replyto" class="col-2 col-form-label"><roundcube:label name="replyto" /></label>
-					<div class="col-10">
+				<div id="compose_replyto" class="hidden form-group row mm-header-row">
+					<label for="_replyto" class="mm-hdr-label col-form-label"><roundcube:label name="replyto" /></label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="replyto" id="_replyto" form="form" tabindex="1" data-recipient-input="true" />
 							<span class="input-group-append">
@@ -187,9 +176,9 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_followupto" class="hidden form-group row">
-					<label for="_followupto" class="col-2 col-form-label"><roundcube:label name="followupto" /></label>
-					<div class="col-10">
+				<div id="compose_followupto" class="hidden form-group row mm-header-row">
+					<label for="_followupto" class="mm-hdr-label col-form-label"><roundcube:label name="followupto" /></label>
+					<div class="mm-hdr-field">
 						<div class="input-group">
 							<roundcube:object name="composeHeaders" part="followupto" id="_followupto" form="form" tabindex="1" data-recipient-input="true" />
 							<span class="input-group-append">
@@ -201,15 +190,17 @@
 						</div>
 					</div>
 				</div>
-				<div id="compose_subject" class="form-group row">
-					<label for="compose-subject" class="col-2 col-form-label"><roundcube:label name="subject" /></label>
-					<div class="col-10">
+				<div id="compose_subject" class="form-group row mm-header-row">
+					<label for="compose-subject" class="mm-hdr-label col-form-label"><roundcube:label name="subject" /></label>
+					<div class="mm-hdr-field">
 						<roundcube:object name="composeSubject" id="compose-subject" form="form" tabindex="1" class="form-control" />
 					</div>
 				</div>
 			</div>
 		</div>
-		<div id="composebodycontainer">
+
+		<!-- Simple Clean HTML Editor Body (Formatting Pill Bar Docked at Bottom) -->
+		<div id="composebodycontainer" class="mm-editor-wrap">
 			<label for="composebody" class="voice"><roundcube:label name="arialabelmessagebody" /></label>
 			<roundcube:object name="composeBody" id="composebody" form="form" cols="70" rows="20" class="form-control" tabindex="1" />
 			<roundcube:if condition="!in_array('htmleditor', (array)config:dont_override)" />
@@ -217,19 +208,90 @@
 			<roundcube:endif />
 		</div>
 		</form>
-		<div class="formbuttons mm-compose-footer">
-			<roundcube:button command="send" class="btn btn-primary send mm-send-pill" label="send" tabindex="1" data-content-button="true" />
-			<a href="#attach-bottom" class="mm-icon-btn attach" role="button" data-mm-upload="uploadform"
-				title="<roundcube:label name='addattachment' />" aria-label="<roundcube:label name='addattachment' />"></a>
+
+		<!-- Hidden file input for 1-click inline image embedding into HTML body -->
+		<div class="d-none"><input type="file" id="mm-inline-image-input" accept="image/png,image/jpeg,image/gif,image/webp" multiple /></div>
+
+		<!-- Composer actions -->
+		<div id="messagetoolbar" class="mm-compose-footer" role="toolbar" aria-labelledby="aria-label-toolbar">
+			<roundcube:button command="send" class="btn btn-primary send mm-send-pill" label="send" tabindex="1" />
+
+			<div class="mm-compose-tools">
+				<button type="button" id="mm-format-toggle-btn" class="mm-compose-tool mm-tool-aa"
+					title="<roundcube:label name='mm_toggle_formatting' />"
+					aria-label="<roundcube:label name='mm_toggle_formatting' />"
+					aria-pressed="false">Aa</button>
+
+				<a href="#attach" id="rcmbtn-addattachment" class="mm-compose-tool attach" role="button" data-mm-upload="uploadform"
+					title="<roundcube:label name='addattachment' />" aria-label="<roundcube:label name='addattachment' />" tabindex="2">
+					<span class="inner"><roundcube:label name="attach" /></span>
+				</a>
+
+				<button type="button" id="mm-insert-link-btn" class="mm-compose-tool mm-tool-link"
+					title="<roundcube:label name='mm_insert_link' />"
+					aria-label="<roundcube:label name='mm_insert_link' />"></button>
+
+				<a href="#emoji" id="mm-insert-emoji-btn" class="mm-compose-tool mm-tool-emoji" role="button"
+					data-popup="mm-emoji-popup" data-popup-pos="top"
+					title="<roundcube:label name='mm_insert_emoji' />"
+					aria-label="<roundcube:label name='mm_insert_emoji' />"></a>
+
+				<button type="button" id="mm-embed-image-btn" class="mm-compose-tool mm-tool-image"
+					title="<roundcube:label name='mm_insert_image' />"
+					aria-label="<roundcube:label name='mm_insert_image' />"></button>
+
+				<roundcube:button command="insert-sig" type="link" class="mm-compose-tool signature disabled" classAct="mm-compose-tool signature"
+					label="signature" title="insertsignature" tabindex="2" innerclass="inner" />
+
+				<a href="#responses" class="mm-compose-tool responses" role="button" data-popup="responses-menu" data-popup-pos="top"
+					title="<roundcube:label name='insertresponse' />" aria-label="<roundcube:label name='insertresponse' />" unselectable="on" tabindex="2">
+					<span class="inner"><roundcube:label name="responses" /></span>
+				</a>
+
+				<roundcube:if condition="!empty(env:spell_langs)" />
+				<span class="dropbutton mm-compose-drop">
+					<roundcube:button command="spellcheck" type="link" class="mm-compose-tool spellcheck disabled"
+						classAct="mm-compose-tool spellcheck" classSel="mm-compose-tool spellcheck pressed"
+						label="spellcheck" title="checkspelling" tabindex="2" innerclass="inner" />
+					<a href="#languages" class="mm-compose-caret dropdown" tabindex="2" data-popup="spell-menu" data-popup-pos="top" aria-label="<roundcube:label name='language' />">
+						<span class="inner"><roundcube:label name="language" /></span>
+					</a>
+				</span>
+				<roundcube:endif />
+
+				<span class="dropbutton d-none">
+					<roundcube:button command="compose-encrypted" type="link" class="mm-compose-tool encrypt disabled"
+						classAct="mm-compose-tool encrypt" classSel="mm-compose-tool encrypt selected" innerclass="inner"
+						label="encrypt" title="encryptmessagemailvelope" tabindex="2" />
+					<a href="#encryption" id="encryption-menu-button" class="mm-compose-caret dropdown" tabindex="2" data-popup="encryption-menu" data-popup-pos="top" aria-label="<roundcube:label name='encryptmessagemailvelope' />">
+						<span class="inner"><roundcube:label name="encryptmessagemailvelope" /></span>
+					</a>
+				</span>
+
+				<button type="button" class="mm-compose-tool mm-tool-more" data-mm-toggle-compose-opts="toggle"
+					title="<roundcube:label name='mm_compose_options' />"
+					aria-label="<roundcube:label name='mm_compose_options' />"></button>
+
+				<roundcube:container name="toolbar" id="compose-toolbar" />
+			</div>
+
 			<div class="mm-compose-footer-end">
-				<roundcube:button command="extwin" type="link" label="openinextwin" data-hidden="small" class="button icon btn btn-link extwin" data-tabindex="1" condition="!env:extwin && !env:framed" />
-				<roundcube:button command="cancel" type="link" label="cancel" title="cancel" class="mm-icon-btn cancel discard" innerclass="inner" />
+				<roundcube:button command="savedraft" type="link" class="mm-draft-btn save draft disabled" classAct="mm-draft-btn save draft"
+					label="save" title="savemessage" tabindex="2" innerclass="inner" />
+				<roundcube:button command="extwin" type="link" label="openinextwin" title="openinextwin" data-hidden="small"
+					class="mm-compose-tool extwin" innerclass="inner" data-tabindex="1" condition="!env:extwin && !env:framed" />
+				<roundcube:button command="list" type="link" label="discard" title="discard" class="mm-compose-tool cancel discard" innerclass="inner" />
 			</div>
 		</div>
 	</div>
 </div>
 
 <roundcube:object name="composeAttachmentForm" id="uploadform" mode="smart" />
+
+<!-- Built-in Lightweight Emoji Picker Popover (Zero External Requests) -->
+<div id="mm-emoji-popup" class="popupmenu mm-emoji-popup" data-editable="true">
+	<div id="mm-emoji-grid" class="mm-emoji-grid" role="grid"></div>
+</div>
 
 <div id="spell-menu" class="popupmenu" data-popup-init="spellmenu"></div>
 

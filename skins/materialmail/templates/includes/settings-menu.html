@@ -1,0 +1,18 @@
+<div id="layout-sidebar" class="listbox mm-settings-tabs-bar<roundcube:exp expression="!request:_action ? ' selected' : ''"/>" role="navigation" aria-labelledby="aria-label-settingstabs">
+	<div class="mm-settings-hero">
+		<a href="./?_task=mail" class="mm-icon-btn mm-back-mail-btn"
+			title="<roundcube:label name='mm_back_to_mail' />"
+			aria-label="<roundcube:label name='mm_back_to_mail' />"></a>
+		<h2 id="aria-label-settingstabs" class="mm-settings-page-title"><roundcube:label name="settings" /></h2>
+	</div>
+	<div class="header d-none">
+		<a class="button icon task-menu-button" href="#menu"><span class="inner"><roundcube:label name="menu" /></span></a>
+		<span class="header-title"><roundcube:label name="settings" /></span>
+	</div>
+	<div class="scroller mm-settings-tabs-scroller">
+		<ul id="settings-menu" class="listing iconized settings-default-icon mm-gmail-tabs<roundcube:exp expression="!request:_action ? ' selection-large-only' : ''"/>">
+			<roundcube:object name="settingstabs" class="listitem" tagname="li" />
+			<roundcube:container name="tabs" id="settings-menu" />
+		</ul>
+	</div>
+</div>
