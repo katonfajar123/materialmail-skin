@@ -18,6 +18,29 @@
         root.classList.add('mm-embed-' + mode);
     }
 
+    // Keep the mobile layout inside the keyboard-adjusted viewport where available.
+    var viewport = window.visualViewport;
+    if (window.parent === window && viewport && window.matchMedia('(pointer: coarse)').matches) {
+        var previousHeight = viewport.height;
+        var syncViewportHeight = function () {
+            if (viewport.scale !== 1) {
+                return;
+            }
+
+            var height = viewport.height;
+            root.style.setProperty('--mm-viewport-height', Math.round(height) + 'px');
+            var focused = document.activeElement;
+            if (height < previousHeight && focused && focused.closest('.mm-compose-form > form')) {
+                window.requestAnimationFrame(function () {
+                    focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                });
+            }
+            previousHeight = height;
+        };
+        viewport.addEventListener('resize', syncViewportHeight, { passive: true });
+        syncViewportHeight();
+    }
+
     // 2. Dark mode check (compatible with Elastic cookie & OS preference)
     try {
         var cookie = document.cookie || '';

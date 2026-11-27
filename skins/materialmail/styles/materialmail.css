@@ -205,6 +205,7 @@ textarea:focus-visible,
 /* Search Bar in Top Header */
 .mm-topbar-center {
     flex: 1 1 auto;
+    min-width: 0;
     max-width: 720px;
     position: relative;
     display: flex;
@@ -228,12 +229,14 @@ textarea:focus-visible,
 
 .mm-topbar-center .searchbar:focus-within,
 .mm-topbar-center .searchbar.open {
+    border-color: var(--mm-primary);
     background-color: var(--mm-bg-search-focus);
     box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2), 0 2px 6px 2px rgba(60, 64, 67, 0.1);
 }
 
 .mm-topbar-center .searchbar form {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     align-items: center;
     height: 100%;
@@ -257,6 +260,12 @@ textarea:focus-visible,
     box-shadow: none !important;
     padding: 0 8px 0 2px;
     width: 100%;
+    min-width: 0;
+    caret-color: currentColor;
+}
+
+.mm-topbar-center .searchbar input:focus-visible {
+    outline: none !important;
 }
 
 .mm-topbar-center .searchbar input::placeholder {
@@ -265,6 +274,7 @@ textarea:focus-visible,
 }
 
 .mm-topbar-center .searchbar a.button {
+    flex: 0 0 36px;
     width: 36px;
     height: 36px;
     line-height: 36px;
@@ -275,6 +285,11 @@ textarea:focus-visible,
     color: var(--mm-text-secondary);
     margin: 0 1px;
     transition: background-color var(--mm-transition);
+}
+
+.mm-topbar-center .searchbar a.search,
+.mm-topbar-center .searchbar:not(.active) a.reset {
+    display: none;
 }
 
 .mm-topbar-center .searchbar a.button:hover {
@@ -295,6 +310,8 @@ textarea:focus-visible,
     left: 0;
     right: 0;
     max-height: 75vh;
+    overflow: auto;
+    overscroll-behavior: contain;
     background-color: var(--mm-bg-surface);
     border: 1px solid var(--mm-border);
     border-radius: 16px;
@@ -1901,14 +1918,51 @@ body.task-login #layout-content.mm-login-page {
 
 @media screen and (max-width: 767px) {
     #mm-topbar {
-        height: 56px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        height: auto;
         min-height: 56px;
-        padding: 0 8px;
-        gap: 6px;
+        padding: 6px 10px 8px;
+        gap: 5px 8px;
+    }
+
+    .mm-topbar-start {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .mm-topbar-end {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .mm-topbar-center {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: none;
+    }
+
+    .mm-topbar-center:empty {
+        display: none;
     }
 
     .mm-brand {
-        display: none;
+        padding-inline: 2px;
+    }
+
+    .mm-brand img#logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .mm-topbar-center .mm-search-dropdown {
+        max-height: min(64dvh, 480px);
+    }
+
+    :is(.mm-topbar-center, .mm-compose-form, .searchbar, .propform, .ui-dialog, .popover)
+        :is(input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="url"]), textarea) {
+        font-size: 16px;
     }
 
     .mm-topbar-center .searchbar {
@@ -2121,9 +2175,6 @@ html {
     font-weight: 900;
     line-height: 1;
 }
-
-.mm-icon-btn.mm-close-btn::before,
-.mm-back-mail-btn::before,
 
 .mm-quick-drawer {
     position: absolute;
@@ -2447,7 +2498,7 @@ html.iframe body.task-settings .propform {
 /* Composer and reply card */
 .mm-compose-dock {
     position: fixed;
-    z-index: 35;
+    z-index: 180;
     inset: auto 20px 16px auto;
     width: min(660px, calc(100vw - 40px));
     height: min(650px, calc(100dvh - 92px));
@@ -2499,7 +2550,6 @@ html.iframe body.task-settings .propform {
     display: flex;
 }
 
-.mm-dock-max::before,
 .mm-dock-frame,
 .mm-inline-reply-frame {
     width: 100%;
@@ -2580,6 +2630,13 @@ body.task-mail.action-compose #compose-content > form {
     width: auto;
 }
 
+.mm-hdr-field .recipient-input input {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--mm-text-primary);
+    caret-color: currentColor;
+}
+
 .mm-cc-link {
     color: var(--mm-panel-accent);
     padding: 4px;
@@ -2588,6 +2645,7 @@ body.task-mail.action-compose #compose-content > form {
 #composebodycontainer.mm-editor-wrap {
     display: flex;
     flex: 1;
+    flex-direction: column;
     min-height: 125px;
     width: 100%;
 }
@@ -2599,10 +2657,20 @@ body.task-mail.action-compose #compose-content > form {
     min-height: 125px;
 }
 
+/* Elastic positions this over the first line in its default editor layout. */
+#composebodycontainer > .editor-toolbar {
+    position: static;
+    order: -1;
+    flex: 0 0 auto;
+}
+
 #composebodycontainer textarea.form-control {
+    flex: 1;
+    width: 100%;
     resize: none;
     background: var(--mm-bg-surface);
     color: var(--mm-text-primary);
+    caret-color: currentColor;
 }
 
 #composebodycontainer .tox .tox-editor-header {
@@ -2767,7 +2835,7 @@ html:is(.mm-embed-modal, .mm-embed-inline) body.action-compose .mm-compose-heade
     background: var(--mm-bg-surface) !important;
 }
 
-html.mm-embed-modal body.action-compose .mm-compose-header {
+html.mm-embed-modal body.action-compose #layout-content.mm-compose-main > .mm-compose-header {
     display: none;
 }
 
@@ -2855,6 +2923,49 @@ html.mm-embed-inline body.action-compose .mm-compose-header {
 #layout-content.mm-compose-main #composebodycontainer textarea {
     height: auto;
     min-height: 125px;
+}
+
+@media (max-width: 767px) {
+    #layout {
+        height: var(--mm-viewport-height, 100dvh);
+    }
+
+    .mm-compose-dock:not(.is-minimized) {
+        inset: 8px 8px auto;
+        width: auto;
+        height: calc(var(--mm-viewport-height, 100dvh) - 16px);
+    }
+
+    body.task-mail.action-compose #compose-content > form {
+        overflow: auto !important;
+        overscroll-behavior: contain;
+        scroll-padding-block: 12px;
+    }
+
+    #mm-topbar ~ #layout-content.mm-compose-main .mm-compose-header .task-menu-button {
+        display: none;
+    }
+
+    #compose-headers .mm-header-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    #compose-headers .compose-headers {
+        padding-inline: 10px;
+    }
+
+    #compose_to .mm-hdr-field .input-group {
+        flex-wrap: wrap;
+    }
+
+    #compose_to .mm-hdr-field .recipient-input {
+        flex-basis: 100%;
+    }
+
+    #compose_to .mm-hdr-field .input-group-append {
+        margin-top: 2px;
+    }
 }
 
 .mm-mini-card {
@@ -3039,5 +3150,11 @@ html.mm-embed-inline .mm-compose-footer .extwin {
 
     #layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) {
         gap: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mm-topbar-center .searchbar a.unread {
+        display: none;
     }
 }

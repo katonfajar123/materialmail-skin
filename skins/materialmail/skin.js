@@ -555,11 +555,21 @@
         if (rcmail.env.task === 'mail' && (!rcmail.env.action || rcmail.env.action === 'list')) {
             var deferredQ = safeSessionGet('mm_deferred_search', '');
             if (deferredQ && $('#mailsearchform').length) {
-                safeSessionSet('mm_deferred_search', null);
-                window.setTimeout(function () {
+                var runSearch = function () {
+                    if (rcmail.busy) {
+                        return;
+                    }
+                    rcmail.removeEventListener('responseafterlist', runSearch);
+                    safeSessionSet('mm_deferred_search', null);
                     $('#mailsearchform').val(deferredQ).trigger('change');
                     rcmail.command('search');
-                }, 250);
+                };
+
+                if (rcmail.busy) {
+                    rcmail.addEventListener('responseafterlist', runSearch);
+                } else {
+                    runSearch();
+                }
             }
         }
 
@@ -586,6 +596,8 @@
             });
         }
 
+        $('#mm-topbar-search input[type="text"]').attr('enterkeyhint', 'search');
+
         // Close search dropdown when clicking outside
         $(document).on('mousedown', function (e) {
             var $bar = $('#mm-topbar-search .searchbar.open');
@@ -610,6 +622,7 @@
         }
 
         root.classList.toggle('mm-drawer-open', open);
+        $('#mm-sidebar-toggle').attr('aria-expanded', String(open));
         $('#mm-drawer-backdrop').remove();
         if (open) {
             $('<div id="mm-drawer-backdrop" class="mm-drawer-backdrop"></div>')
@@ -1743,6 +1756,11 @@
                 previousSetup(editor);
             }
             registerComposeIcons(editor);
+            editor.on('init', function () {
+                editor.getDoc().documentElement.classList.toggle(
+                    'dark-mode', document.documentElement.classList.contains('dark-mode')
+                );
+            });
         };
         config.menubar = false;
         config.statusbar = false;
@@ -1752,7 +1770,15 @@
         config.toolbar = config.toolbar.indexOf('plaintext') === -1 ? '' : 'plaintext | ';
         config.toolbar += 'undo redo | fontselect fontsizeselect | bold italic underline forecolor | '
             + 'alignleft aligncenter alignright | bullist numlist outdent indent | blockquote removeformat';
-        config.content_style = (config.content_style || '') + 'body { margin: 12px 16px; } img {max-width: 100%; height: auto;}';
+        config.min_height = 125;
+        config.resize = false;
+        config.content_style = (config.content_style || '')
+            + 'html { height: 100%; } body.mce-content-body { margin: 0; min-height: 100%;'
+            + ' padding: 12px 16px; box-sizing: border-box;'
+            + ' color: #1f1f1f; background: #fff; caret-color: currentColor; overflow-wrap: anywhere; }'
+            + 'html.dark-mode body.mce-content-body { color: #e3e3e3; background: #2d2e30; }'
+            + '@media (pointer: coarse) { body.mce-content-body { font-size: max(16px, 1em); } }'
+            + 'img { max-width: 100%; height: auto; }';
     });
 
     bindDeclarativeActions();

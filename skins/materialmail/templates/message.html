@@ -9,6 +9,7 @@
 	<roundcube:if condition="!env:framed" />
 		<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
 		<div class="header mm-content-toolbar" role="toolbar" aria-labelledby="aria-label-toolbar">
+			<a href="#menu" class="task-menu-button d-none" tabindex="-1" aria-hidden="true"></a>
 			<roundcube:button command="list" type="link" class="button icon back-list-button mm-back-btn"
 				label="back" title="back" innerclass="inner" />
 			<span class="header-title"></span>
