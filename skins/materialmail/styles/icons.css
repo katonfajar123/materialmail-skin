@@ -1,0 +1,843 @@
+/* Rounded outline icons for the MaterialMail interface. */
+:is(
+    #mailboxlist li.mailbox:not(.mm-custom-label) > a,
+    #subscription-table li.mailbox > a,
+    #taskmenu .mm-nav-labels-link,
+    #settings-menu li.folders a,
+    #sections-table tr.folders > td.section,
+    .menu a.folders,
+    a.toolbar-list-button,
+    .menu a.folder-selector-link,
+    #listselect-menu a.select-none,
+    #messagelist .msgicon:not(.unread, .replied, .forwarded, .deleted),
+    .mm-hamburger-bars,
+    a.task-menu-button,
+    .mm-settings-btn,
+    .mm-sidebar-link.settings,
+    .mm-folder-actions-link,
+    #taskmenu a.settings,
+    #sections-table tr > td.section,
+    #settings-menu li > a,
+    .mm-theme-btn,
+    #taskmenu a.theme.dark,
+    .mm-theme-btn.is-dark,
+    #taskmenu a.theme.light,
+    .searchbar form,
+    .searchbar a.search,
+    button.icon.search,
+    .mm-help-btn,
+    #taskmenu a.about,
+    .mm-message-view .header-links a.headers-all,
+    .mm-close-btn,
+    .mm-dock-close,
+    .searchbar a.reset,
+    #layout-menu .popover-header a.cancel,
+    .mm-quick-drawer a.close,
+    .mm-notice-dismiss,
+    .mm-back-mail-btn,
+    .mm-compose-back-btn,
+    a.back-list-button,
+    a.back-sidebar-button,
+    .pagenav a.prevpage,
+    .menu a.prev,
+    .pagenav a.nextpage,
+    .menu a.next,
+    #mailboxlist .treetoggle.collapsed,
+    #subscription-table .treetoggle.collapsed,
+    .mm-select-dropdown,
+    .mm-read-action.dropdown,
+    .searchbar a.options,
+    .mm-compose-caret,
+    .mm-more-chevron,
+    .searchoptions a.dropdown,
+    #mailboxlist .treetoggle:not(.collapsed),
+    #subscription-table .treetoggle:not(.collapsed),
+    .searchbar.open a.options,
+    .mm-read-action.more,
+    a.toolbar-menu-button,
+    .mm-compose-sidebar .sidebar-menu,
+    #layout-sidebar .sidebar-menu,
+    .attachmentslist a.drop,
+    .mm-kebab-btn,
+    .mm-tool-more,
+    .mm-compose-btn,
+    #taskmenu a.compose,
+    .mm-fab-icon,
+    .menu a.compose,
+    .menu a.edit,
+    .mm-compose-tool.signature,
+    .mm-compose-main #compose-headers a.edit,
+    .mm-read-action.edit,
+    .mm-tab-primary,
+    #sections-table tr.mailview > td.section,
+    #mailboxlist li.inbox > a,
+    #subscription-table li.inbox > a,
+    #taskmenu a.mail,
+    .mm-tab-starred,
+    #mailboxlist li.starred > a,
+    #messagelist td.flags span:is(.flagged, .unflagged),
+    .menu a.delete,
+    .mm-toolbar-icon.delete,
+    .mm-compose-tool.discard,
+    .mm-compose-main #compose-headers a.delete,
+    #mailboxlist li.trash > a,
+    #subscription-table li.trash > a,
+    .listing-hover-menu a.delete,
+    .attachmentslist a.delete,
+    #mailboxlist li.junk > a,
+    #subscription-table li.junk > a,
+    .mm-message-view a.junk,
+    .mm-archive-btn,
+    .listing-hover-menu a.archive,
+    #mailboxlist li.archive > a,
+    #subscription-table li.archive > a,
+    #mailboxlist li.mailbox.mm-custom-label > a,
+    .mm-read-action.markmessage,
+    .mm-sidebar-link.contacts,
+    #taskmenu a.contacts,
+    #mailto-menu a.addressbook,
+    #settings-menu a.addressbook,
+    #sections-table tr.addressbook > td.section,
+    .mm-toolbar-icon.refresh,
+    .menu a.refresh,
+    .mm-tab-unread,
+    #sections-table tr.mailbox > td.section,
+    .mm-toolbar-icon.markunread,
+    .listing-hover-menu a.unread,
+    .searchbar a.unread,
+    .menu a.unread,
+    #messagelist .msgicon.unread,
+    .mm-toolbar-icon.markread,
+    .listing-hover-menu a.read,
+    .menu a.read,
+    .mm-message-view .header-links a.headers-summary,
+    .mm-send-pill,
+    #mailboxlist li.sent > a,
+    #subscription-table li.sent > a,
+    #sections-table tr.compose > td.section,
+    .menu a.move,
+    .mm-toolbar-icon.move,
+    .menu a.copy,
+    .listing-hover-menu a.undo,
+    .menu a.undo,
+    .mm-read-action.reply,
+    .mm-quick-reply-icon,
+    .mm-pill-btn.reply,
+    .menu a.reply,
+    .mm-read-action.reply-all,
+    .mm-pill-btn.reply-all,
+    .menu a.reply.all,
+    .menu a.reply.list,
+    #messagelist .msgicon.replied,
+    .mm-read-action.forward,
+    .mm-pill-btn.forward,
+    .menu a.forward,
+    #messagelist .msgicon.forwarded,
+    .mm-msg-print-btn,
+    .menu a.print,
+    .mm-msg-extwin-btn,
+    .mm-compose-tool.extwin,
+    .menu a.extwin,
+    .attachment-links a.open,
+    .attachment-links a.extwin,
+    .mm-tab-attach,
+    .mm-compose-tool.attach,
+    button.attach,
+    #messagelist td.flags span.attachment span,
+    .attachmentslist li > a:not(.drop):not(.delete),
+    .menu a.forward.attachment,
+    .menu a.download,
+    .attachment-links a.download,
+    .menu a.import,
+    .menu a.upload,
+    .menu a.source,
+    .mm-message-view .header-links a.plain,
+    .mm-message-view .header-links a.html,
+    .mm-compose-main a.htmleditor,
+    .mm-add-label-btn,
+    .mm-add-acc-icon,
+    .menu a.create,
+    a.input-group-text.icon.add,
+    .menu a.add,
+    .mm-dock-min,
+    .mm-compose-main #compose-headers a.recipient,
+    #headers-menu a.recipient,
+    .mm-message-view .header-content a.add-contact,
+    .mm-logout-icon,
+    #taskmenu a.logout,
+    .mm-dock-max,
+    .mm-win-popout,
+    .mm-tool-link,
+    .mm-tool-emoji,
+    .mm-tool-image,
+    .mm-compose-main .editor-toolbar a.mce-i-html,
+    .mm-compose-tool.responses,
+    #settings-menu li.responses a,
+    .menu a.responses,
+    .mm-compose-tool.spellcheck,
+    .menu a.spellcheck,
+    .menu a.selected.select,
+    .mm-compose-tool.encrypt,
+    .menu a.encrypt,
+    #sections-table tr.encryption > td.section,
+    .mm-draft-btn,
+    #mailboxlist li.drafts > a,
+    #subscription-table li.drafts > a,
+    button.icon.save,
+    .menu a.save,
+    .mm-compose-opts-pill,
+    .mm-toolbar-icon.options,
+    #settings-menu li.preferences a,
+    #settings-menu li.settings a,
+    .mm-toolbar-icon.threads,
+    #mailboxlist li.templates > a,
+    #subscription-table li.templates > a,
+    #settings-menu li.identities a,
+    #sections-table tr.general > td.section,
+    #sections-table tr.server > td.section,
+    .mm-message-view a.load-remote,
+    .mm-message-view a.show-remote,
+    #login-form a.show-password,
+    #login-form a.hide-password,
+    #login-form button.submit,
+    .menu a.flag,
+    .menu a.unflag,
+    #messagelist .msgicon.deleted,
+    #listselect-menu a.select-all,
+    .menu a.selection,
+    .menu a.markallread,
+    .menu a.recent,
+    .mm-message-view a.encrypted,
+    .mm-message-view a.signature
+)::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: var(--mm-icon-size, 19px) !important;
+    height: var(--mm-icon-size, 19px) !important;
+    flex: 0 0 auto;
+    vertical-align: middle;
+    border-radius: 0;
+    background: currentColor;
+    -webkit-mask: var(--mm-icon) center / contain no-repeat;
+    mask: var(--mm-icon) center / contain no-repeat;
+}
+
+:where(
+    #mailboxlist li.mailbox:not(.mm-custom-label) > a,
+    #subscription-table li.mailbox > a,
+    #taskmenu .mm-nav-labels-link,
+    #settings-menu li.folders a,
+    #sections-table tr.folders > td.section,
+    .menu a.folders,
+    a.toolbar-list-button,
+    .menu a.folder-selector-link
+)::before {
+    --mm-icon: url("../images/icons/folder.svg");
+}
+
+:where(
+    #listselect-menu a.select-none,
+    #messagelist .msgicon:not(.unread, .replied, .forwarded, .deleted)
+)::before {
+    --mm-icon: url("../images/icons/radio.svg");
+}
+
+:where(
+    .mm-hamburger-bars,
+    a.task-menu-button
+)::before {
+    --mm-icon: url("../images/icons/menu.svg");
+}
+
+:where(
+    .mm-settings-btn,
+    .mm-sidebar-link.settings,
+    .mm-folder-actions-link,
+    #taskmenu a.settings,
+    #sections-table tr > td.section
+)::before {
+    --mm-icon: url("../images/icons/settings.svg");
+}
+
+:where(
+    .mm-theme-btn,
+    #taskmenu a.theme.dark
+)::before {
+    --mm-icon: url("../images/icons/moon.svg");
+}
+
+:where(
+    .mm-theme-btn.is-dark,
+    #taskmenu a.theme.light
+)::before {
+    --mm-icon: url("../images/icons/sun.svg");
+}
+
+:where(
+    .searchbar form,
+    .searchbar a.search,
+    button.icon.search
+)::before {
+    --mm-icon: url("../images/icons/search.svg");
+}
+
+:where(
+    .mm-help-btn,
+    #taskmenu a.about
+)::before {
+    --mm-icon: url("../images/icons/help.svg");
+}
+
+:where(
+    .mm-message-view .header-links a.headers-all
+)::before {
+    --mm-icon: url("../images/icons/info.svg");
+}
+
+:where(
+    .mm-close-btn,
+    .mm-dock-close,
+    .searchbar a.reset,
+    #layout-menu .popover-header a.cancel,
+    .mm-quick-drawer a.close,
+    .mm-notice-dismiss
+)::before {
+    --mm-icon: url("../images/icons/close.svg");
+}
+
+:where(
+    .mm-back-mail-btn,
+    .mm-compose-back-btn,
+    a.back-list-button,
+    a.back-sidebar-button
+)::before {
+    --mm-icon: url("../images/icons/back.svg");
+}
+
+:where(
+    .pagenav a.prevpage,
+    .menu a.prev
+)::before {
+    --mm-icon: url("../images/icons/left.svg");
+}
+
+:where(
+    .pagenav a.nextpage,
+    .menu a.next,
+    #mailboxlist .treetoggle.collapsed,
+    #subscription-table .treetoggle.collapsed
+)::before {
+    --mm-icon: url("../images/icons/right.svg");
+}
+
+:where(
+    .mm-select-dropdown,
+    .mm-read-action.dropdown,
+    .searchbar a.options,
+    .mm-compose-caret,
+    .mm-more-chevron,
+    .searchoptions a.dropdown,
+    #mailboxlist .treetoggle:not(.collapsed),
+    #subscription-table .treetoggle:not(.collapsed)
+)::before {
+    --mm-icon: url("../images/icons/down.svg");
+}
+
+:where(
+    .searchbar.open a.options
+)::before {
+    --mm-icon: url("../images/icons/up.svg");
+}
+
+:where(
+    .mm-read-action.more,
+    a.toolbar-menu-button,
+    .mm-compose-sidebar .sidebar-menu,
+    #layout-sidebar .sidebar-menu,
+    .attachmentslist a.drop
+)::before {
+    --mm-icon: url("../images/icons/more.svg");
+}
+
+:where(
+    .mm-kebab-btn,
+    .mm-tool-more
+)::before {
+    --mm-icon: url("../images/icons/more-vertical.svg");
+}
+
+:where(
+    .mm-compose-btn,
+    #taskmenu a.compose,
+    .mm-fab-icon,
+    .menu a.compose
+)::before {
+    --mm-icon: url("../images/icons/compose.svg");
+}
+
+:where(
+    .menu a.edit,
+    .mm-compose-tool.signature,
+    .mm-compose-main #compose-headers a.edit,
+    .mm-read-action.edit
+)::before {
+    --mm-icon: url("../images/icons/pencil.svg");
+}
+
+:where(
+    .mm-tab-primary,
+    #sections-table tr.mailview > td.section,
+    #mailboxlist li.inbox > a,
+    #subscription-table li.inbox > a,
+    #taskmenu a.mail
+)::before {
+    --mm-icon: url("../images/icons/inbox.svg");
+}
+
+:where(
+    .mm-tab-starred,
+    #mailboxlist li.starred > a,
+    #messagelist td.flags span:is(.flagged, .unflagged)
+)::before {
+    --mm-icon: url("../images/icons/star.svg");
+}
+
+:where(
+    .menu a.delete,
+    .mm-toolbar-icon.delete,
+    .mm-compose-tool.discard,
+    .mm-compose-main #compose-headers a.delete,
+    #mailboxlist li.trash > a,
+    #subscription-table li.trash > a,
+    .listing-hover-menu a.delete,
+    .attachmentslist a.delete
+)::before {
+    --mm-icon: url("../images/icons/trash.svg");
+}
+
+:where(
+    #mailboxlist li.junk > a,
+    #subscription-table li.junk > a,
+    .mm-message-view a.junk
+)::before {
+    --mm-icon: url("../images/icons/warning.svg");
+}
+
+:where(
+    .mm-archive-btn,
+    .listing-hover-menu a.archive,
+    #mailboxlist li.archive > a,
+    #subscription-table li.archive > a
+)::before {
+    --mm-icon: url("../images/icons/archive.svg");
+}
+
+:where(
+    #mailboxlist li.mailbox.mm-custom-label > a,
+    .mm-read-action.markmessage
+)::before {
+    --mm-icon: url("../images/icons/tag.svg");
+}
+
+:where(
+    .mm-sidebar-link.contacts,
+    #taskmenu a.contacts,
+    #mailto-menu a.addressbook,
+    #settings-menu a.addressbook,
+    #sections-table tr.addressbook > td.section
+)::before {
+    --mm-icon: url("../images/icons/contacts.svg");
+}
+
+:where(
+    .mm-toolbar-icon.refresh,
+    .menu a.refresh
+)::before {
+    --mm-icon: url("../images/icons/refresh.svg");
+}
+
+:where(
+    .mm-tab-unread,
+    #sections-table tr.mailbox > td.section,
+    .mm-toolbar-icon.markunread,
+    .listing-hover-menu a.unread,
+    .searchbar a.unread,
+    .menu a.unread,
+    #messagelist .msgicon.unread
+)::before {
+    --mm-icon: url("../images/icons/mail.svg");
+}
+
+:where(
+    .mm-toolbar-icon.markread,
+    .listing-hover-menu a.read,
+    .menu a.read,
+    .mm-message-view .header-links a.headers-summary
+)::before {
+    --mm-icon: url("../images/icons/mail-open.svg");
+}
+
+:where(
+    .mm-send-pill,
+    #mailboxlist li.sent > a,
+    #subscription-table li.sent > a,
+    #sections-table tr.compose > td.section
+)::before {
+    --mm-icon: url("../images/icons/send.svg");
+}
+
+:where(
+    .menu a.move,
+    .mm-toolbar-icon.move
+)::before {
+    --mm-icon: url("../images/icons/move.svg");
+}
+
+:where(
+    .menu a.copy
+)::before {
+    --mm-icon: url("../images/icons/copy.svg");
+}
+
+:where(
+    .listing-hover-menu a.undo,
+    .menu a.undo
+)::before {
+    --mm-icon: url("../images/icons/undo.svg");
+}
+
+:where(
+    .mm-read-action.reply,
+    .mm-quick-reply-icon,
+    .mm-pill-btn.reply,
+    .menu a.reply
+)::before {
+    --mm-icon: url("../images/icons/reply.svg");
+}
+
+:where(
+    .mm-read-action.reply-all,
+    .mm-pill-btn.reply-all,
+    .menu a.reply.all,
+    .menu a.reply.list,
+    #messagelist .msgicon.replied
+)::before {
+    --mm-icon: url("../images/icons/reply-all.svg");
+}
+
+:where(
+    .mm-read-action.forward,
+    .mm-pill-btn.forward,
+    .menu a.forward,
+    #messagelist .msgicon.forwarded
+)::before {
+    --mm-icon: url("../images/icons/forward.svg");
+}
+
+:where(
+    .mm-msg-print-btn,
+    .menu a.print
+)::before {
+    --mm-icon: url("../images/icons/print.svg");
+}
+
+:where(
+    .mm-msg-extwin-btn,
+    .mm-compose-tool.extwin,
+    .menu a.extwin,
+    .attachment-links a.open,
+    .attachment-links a.extwin
+)::before {
+    --mm-icon: url("../images/icons/external.svg");
+}
+
+:where(
+    .mm-tab-attach,
+    .mm-compose-tool.attach,
+    button.attach,
+    #messagelist td.flags span.attachment span,
+    .attachmentslist li > a:not(.drop):not(.delete),
+    .menu a.forward.attachment
+)::before {
+    --mm-icon: url("../images/icons/attach.svg");
+}
+
+:where(
+    .menu a.download,
+    .attachment-links a.download
+)::before {
+    --mm-icon: url("../images/icons/download.svg");
+}
+
+:where(
+    .menu a.import,
+    .menu a.upload
+)::before {
+    --mm-icon: url("../images/icons/upload.svg");
+}
+
+:where(
+    .menu a.source
+)::before {
+    --mm-icon: url("../images/icons/code.svg");
+}
+
+:where(
+    .mm-message-view .header-links a.plain
+)::before {
+    --mm-icon: url("../images/icons/text.svg");
+}
+
+:where(
+    .mm-message-view .header-links a.html,
+    .mm-compose-main a.htmleditor
+)::before {
+    --mm-icon: url("../images/icons/html.svg");
+}
+
+:where(
+    .mm-add-label-btn,
+    .mm-add-acc-icon,
+    .menu a.create,
+    a.input-group-text.icon.add,
+    .menu a.add
+)::before {
+    --mm-icon: url("../images/icons/plus.svg");
+}
+
+:where(
+    .mm-dock-min
+)::before {
+    --mm-icon: url("../images/icons/minus.svg");
+}
+
+:where(
+    .mm-compose-main #compose-headers a.recipient,
+    #headers-menu a.recipient,
+    .mm-message-view .header-content a.add-contact
+)::before {
+    --mm-icon: url("../images/icons/plus-user.svg");
+}
+
+:where(
+    .mm-logout-icon,
+    #taskmenu a.logout
+)::before {
+    --mm-icon: url("../images/icons/logout.svg");
+}
+
+:where(
+    .mm-dock-max,
+    .mm-win-popout
+)::before {
+    --mm-icon: url("../images/icons/expand.svg");
+}
+
+:where(
+    .mm-tool-link
+)::before {
+    --mm-icon: url("../images/icons/link.svg");
+}
+
+:where(
+    .mm-tool-emoji
+)::before {
+    --mm-icon: url("../images/icons/emoji.svg");
+}
+
+:where(
+    .mm-tool-image
+)::before {
+    --mm-icon: url("../images/icons/image.svg");
+}
+
+:where(
+    .mm-compose-tool.responses,
+    #settings-menu li.responses a,
+    .menu a.responses
+)::before {
+    --mm-icon: url("../images/icons/chat.svg");
+}
+
+:where(
+    .mm-compose-tool.spellcheck,
+    .menu a.spellcheck,
+    .menu a.selected.select
+)::before {
+    --mm-icon: url("../images/icons/check.svg");
+}
+
+:where(
+    .mm-compose-tool.encrypt,
+    .menu a.encrypt,
+    #sections-table tr.encryption > td.section
+)::before {
+    --mm-icon: url("../images/icons/lock.svg");
+}
+
+:where(
+    .mm-draft-btn,
+    #mailboxlist li.drafts > a,
+    #subscription-table li.drafts > a,
+    button.icon.save,
+    .menu a.save
+)::before {
+    --mm-icon: url("../images/icons/save.svg");
+}
+
+:where(
+    .mm-compose-opts-pill,
+    .mm-toolbar-icon.options,
+    .searchbar a.options,
+    #settings-menu li.preferences a,
+    #settings-menu li.settings a
+)::before {
+    --mm-icon: url("../images/icons/sliders.svg");
+}
+
+:where(
+    .mm-toolbar-icon.threads
+)::before {
+    --mm-icon: url("../images/icons/threads.svg");
+}
+
+:where(
+    #mailboxlist li.templates > a,
+    #subscription-table li.templates > a
+)::before {
+    --mm-icon: url("../images/icons/file.svg");
+}
+
+:where(
+    #settings-menu li.identities a
+)::before {
+    --mm-icon: url("../images/icons/identity.svg");
+}
+
+:where(
+    #sections-table tr.general > td.section
+)::before {
+    --mm-icon: url("../images/icons/display.svg");
+}
+
+:where(
+    #sections-table tr.server > td.section
+)::before {
+    --mm-icon: url("../images/icons/server.svg");
+}
+
+:where(
+    .mm-message-view a.load-remote,
+    .mm-message-view a.show-remote,
+    #login-form a.show-password
+)::before {
+    --mm-icon: url("../images/icons/eye.svg");
+}
+
+:where(
+    #login-form a.hide-password
+)::before {
+    --mm-icon: url("../images/icons/eye-off.svg");
+}
+
+:where(
+    #login-form button.submit
+)::before {
+    --mm-icon: url("../images/icons/login.svg");
+}
+
+:where(
+    .menu a.flag,
+    .menu a.unflag,
+    #messagelist .msgicon.deleted
+)::before {
+    --mm-icon: url("../images/icons/flag.svg");
+}
+
+:where(
+    #listselect-menu a.select-all,
+    .menu a.selection
+)::before {
+    --mm-icon: url("../images/icons/check-square.svg");
+}
+
+:where(
+    .menu a.markallread
+)::before {
+    --mm-icon: url("../images/icons/circle-check.svg");
+}
+
+:where(
+    .menu a.recent
+)::before {
+    --mm-icon: url("../images/icons/clock.svg");
+}
+
+:where(
+    .mm-message-view a.encrypted,
+    .mm-message-view a.signature
+)::before {
+    --mm-icon: url("../images/icons/shield.svg");
+}
+
+/* These states are more specific than the shared toolbar controls. */
+#settings-menu li.folders a::before,
+#sections-table tr.folders > td.section::before {
+    --mm-icon: url("../images/icons/folder.svg");
+}
+
+.searchbar.open a.options::before {
+    --mm-icon: url("../images/icons/up.svg");
+}
+
+.mm-select-dropdown,
+.mm-compose-caret,
+.mm-read-action.dropdown,
+#mailboxlist .treetoggle,
+#subscription-table .treetoggle {
+    --mm-icon-size: 14px;
+}
+
+.mm-topbar-center .searchbar form::before {
+    margin-inline: 0 8px;
+}
+
+.mm-message-view .header-links a::before,
+.mm-pill-btn::before,
+.mm-inbox-tab .mm-tab-icon::before {
+    --mm-icon-size: 16px;
+}
+
+.mm-send-pill::before {
+    margin-inline-end: 6px;
+}
+
+#mailboxlist li.mailbox.mm-custom-label > a::before {
+    margin-inline: 0 12px;
+    color: var(--mm-label-color, var(--mm-text-secondary));
+}
+
+html[dir="rtl"] :is(a.back-list-button, a.back-sidebar-button, .mm-back-mail-btn, .mm-compose-back-btn,
+    .pagenav a.prevpage, .pagenav a.nextpage, .menu a.prev, .menu a.next)::before {
+    transform: scaleX(-1);
+}
+
+.mm-compose-main .editor-toolbar a.mce-i-html::before {
+    --mm-icon: url("../images/icons/html.svg");
+}
+
+#mailboxlist .mm-labels-header-item > .mm-add-label-btn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+}
+
+#mailboxlist .mm-labels-header-item > .mm-add-label-btn::before {
+    float: none;
+    margin: 0 !important;
+}

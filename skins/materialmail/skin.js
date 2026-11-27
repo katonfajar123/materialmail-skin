@@ -1701,12 +1701,49 @@
         }
     };
 
+    function registerComposeIcons(editor) {
+        var paths = {
+            undo: 'M9 5 4 10l5 5m-5-5h10a6 6 0 0 1 6 6v2',
+            redo: 'm15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2',
+            bold: 'M8 12h4c5 0 5-7 0-7H8v14h5c5 0 5-7 0-7H8',
+            italic: 'M11 5h7M6 19h7m-1 0 3-14',
+            underline: 'M6 4v7a6 6 0 0 0 12 0V4M5 21h14',
+            'text-color': 'm6 15 6-12 6 12m-10-4h8M4 21h16',
+            'align-left': 'M4 5h16M4 10h10M4 15h16M4 20h10',
+            'align-center': 'M4 5h16M7 10h10M4 15h16M7 20h10',
+            'align-right': 'M4 5h16m-10 5h10M4 15h16m-10 5h10',
+            'unordered-list': 'M10 5h10m-10 7h10m-10 7h10M4 5h.01M4 12h.01M4 19h.01',
+            'ordered-list': 'M10 5h10m-10 7h10m-10 7h10M4 4l1-1v4M3.5 11c1-1.5 3-1 2.5.5-.3.8-2 1.3-2 2.5h2M3.8 17.5h2.1L4.4 19c2-.4 2.4 2.5-.4 2',
+            indent: 'M4 5h16M12 10h8m-8 4h8M4 19h16M4 9l4 3-4 3',
+            outdent: 'M4 5h16M12 10h8m-8 4h8M4 19h16m4-10-4 3 4 3',
+            quote: 'M10 6C6 7 4 10 4 13v4h6v-5H6m14-6c-4 1-6 4-6 7v4h6v-5h-4',
+            'remove-formatting': 'M4 5h14m-7 0-3 12m-4 2h8m3-4 5 5m0-5-5 5',
+            'chevron-down': 'm6 9 6 6 6-6',
+            'more-drawer': 'M5 12h.01M12 12h.01M19 12h.01',
+            close: 'M6 6l12 12M18 6 6 18',
+            link: 'm9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4 4 0 0 1-4.9.7m-2 2-2 2a4.2 4.2 0 0 1-6-6l3-3a4 4 0 0 1 4.9-.7'
+        };
+
+        Object.keys(paths).forEach(function (name) {
+            editor.ui.registry.addIcon(name, '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"'
+                + ' viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"'
+                + ' stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="' + paths[name] + '"/></svg>');
+        });
+    }
+
     rcmail.addEventListener('editor-init', function (event) {
         if (event.id !== 'composebody') {
             return;
         }
 
         var config = event.config;
+        var previousSetup = config.setup_callback;
+        config.setup_callback = function (editor) {
+            if (previousSetup) {
+                previousSetup(editor);
+            }
+            registerComposeIcons(editor);
+        };
         config.menubar = false;
         config.statusbar = false;
         config.toolbar_location = 'bottom';

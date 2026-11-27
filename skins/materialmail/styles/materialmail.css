@@ -178,20 +178,16 @@ textarea:focus-visible,
 }
 
 .mm-hamburger-bars::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
     font-size: 1.15rem;
-    content: "\f0c9";
     line-height: 1;
 }
 
 .mm-settings-btn::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
     font-size: 1.2rem;
-    content: "\f013";
     line-height: 1;
     margin: 0 !important;
     float: none !important;
@@ -199,17 +195,12 @@ textarea:focus-visible,
 }
 
 .mm-theme-btn::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
     font-size: 1.15rem;
-    content: "\f186";
     line-height: 1;
 }
 
-.mm-theme-btn.is-dark::before {
-    content: "\f185";
-}
 
 /* Search Bar in Top Header */
 .mm-topbar-center {
@@ -687,10 +678,8 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-compose-btn::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
-    content: "\f303";
     font-size: 1.15rem;
     line-height: 1;
     margin: 0 !important;
@@ -774,27 +763,9 @@ body:not(.task-login):not(.action-print) #layout {
     color: var(--mm-active-text);
 }
 
-#mailboxlist.folderlist li.mailbox.starred > a::before {
-    font-family: 'Icons';
-    font-weight: 400;
-    content: "\f005";
-}
 
-#mailboxlist.folderlist li.mailbox.starred.selected > a::before {
-    font-weight: 900;
-}
 
-#mailboxlist.folderlist li.mailbox.junk > a::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f06a";
-}
 
-#mailboxlist.folderlist li.mailbox.archive > a::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f187";
-}
 
 /* Custom folders displayed as Gmail-like "Labels" with colored circle */
 #mailboxlist.folderlist li.mailbox.mm-custom-label > a::before {
@@ -828,9 +799,7 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-folder-actions-link::before {
-    font-family: 'Icons';
     font-weight: 900;
-    content: "\f013";
     font-size: 0.9rem;
 }
 
@@ -874,7 +843,6 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-sidebar-link::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-size: 1rem;
     line-height: 1;
@@ -883,13 +851,7 @@ body:not(.task-login):not(.action-print) #layout {
     height: auto !important;
 }
 
-.mm-sidebar-link.contacts::before {
-    content: "\f0c0";
-}
 
-.mm-sidebar-link.settings::before {
-    content: "\f013";
-}
 
 /* Collapsed Icon Rail Mode (Desktop ≥ 1024px, ~72px width) */
 @media screen and (min-width: 1024px) {
@@ -1058,9 +1020,7 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-select-dropdown::before {
-    font-family: 'Icons';
     font-weight: 900;
-    content: "\f0d7";
     font-size: 0.8rem;
     line-height: 1;
     margin: 0 !important;
@@ -1106,42 +1066,11 @@ body:not(.task-login):not(.action-print) #layout {
     font-size: 1rem !important;
 }
 
-.mm-kebab-btn::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f142";
-}
 
-.mm-toolbar-icon.archive::before,
-.mm-archive-btn::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f187";
-}
 
-.mm-toolbar-icon.delete::before {
-    font-family: 'Icons';
-    font-weight: 400;
-    content: "\f2ed";
-}
 
-.mm-toolbar-icon.markread::before {
-    font-family: 'Icons';
-    font-weight: 400;
-    content: "\f2b6";
-}
 
-.mm-toolbar-icon.markunread::before {
-    font-family: 'Icons';
-    font-weight: 400;
-    content: "\f0e0";
-}
 
-.mm-toolbar-icon.move::before {
-    font-family: 'Icons';
-    font-weight: 400;
-    content: "\f07b";
-}
 
 .mm-bulk-actions {
     display: inline-flex;
@@ -1185,17 +1114,7 @@ body:not(.task-login):not(.action-print) #layout {
     white-space: nowrap;
 }
 
-.mm-top-pagenav a.prevpage::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f053";
-}
 
-.mm-top-pagenav a.nextpage::before {
-    font-family: 'Icons';
-    font-weight: 900;
-    content: "\f054";
-}
 
 /* Message List Rows */
 #messagelist-content {
@@ -1244,10 +1163,8 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .messagelist td.flags span.unflagged::before {
-    font-family: 'Icons';
     font-weight: 400;
     font-style: normal;
-    content: "\f005";
     color: var(--mm-text-secondary);
     opacity: 0.55;
     font-size: 1rem;
@@ -1255,10 +1172,8 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .messagelist td.flags span.flagged::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
-    content: "\f005";
     color: var(--mm-star-active);
     font-size: 1rem;
     margin: 0;
@@ -1460,7 +1375,6 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .listing-hover-menu.mm-hover-actions a.button::before {
-    font-family: 'Icons';
     font-style: normal;
     font-size: 0.98rem;
     line-height: 1;
@@ -1469,59 +1383,97 @@ body:not(.task-login):not(.action-print) #layout {
     height: auto !important;
 }
 
-.listing-hover-menu.mm-hover-actions a.archive::before {
-    font-weight: 900;
-    content: "\f187";
-}
 
-.listing-hover-menu.mm-hover-actions a.delete::before {
-    font-weight: 400;
-    content: "\f2ed";
-}
 
-.listing-hover-menu.mm-hover-actions a.undo::before {
-    font-weight: 900;
-    content: "\f0e2";
-}
 
-.listing-hover-menu.mm-hover-actions a.read::before {
-    font-weight: 400;
-    content: "\f2b6";
-}
 
-.listing-hover-menu.mm-hover-actions a.unread::before {
-    font-weight: 400;
-    content: "\f0e0";
-}
 
 /* ==========================================================================
    6. Message Reading / Conversation View (message.html & preview iframe)
    ========================================================================== */
 
 #layout-content > .header.mm-content-toolbar {
-    height: 48px;
-    min-height: 48px;
-    line-height: 48px;
-    padding: 0 12px;
-    background-color: var(--mm-bg-surface);
-    border-bottom: 1px solid var(--mm-border);
+    height: auto;
+    min-height: 56px;
+    flex: 0 0 auto;
+    align-items: center;
     justify-content: flex-start;
-    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    line-height: normal;
+    background: var(--mm-bg-surface);
+    border-bottom: 1px solid var(--mm-border);
 }
 
-#layout-content > .header.mm-content-toolbar #mailtoolbar {
+#layout-content > .mm-content-toolbar > .header-title {
+    display: none;
+}
+
+#layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) {
+    position: static;
     display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    line-height: normal;
 }
 
-#mailtoolbar a.button {
-    border-radius: 50%;
-    transition: background-color var(--mm-transition);
+#layout-content > .mm-content-toolbar #toolbar-menu:not(.popupmenu) > li {
+    display: flex;
+    height: auto;
+    padding: 0;
+    margin-block: 0;
+    border: 0;
 }
 
-#mailtoolbar a.button:not(.disabled):hover {
-    background-color: var(--mm-hover-bg);
+#layout-content > .mm-content-toolbar :is(.mm-back-btn, :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) .mm-read-action) {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    padding: 0;
+    margin: 0;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    line-height: 1;
+    border-radius: 8px;
+}
+
+#layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) .mm-read-action.dropdown {
+    width: 24px;
+    min-width: 24px;
+}
+
+#layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) .dropbutton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    border-radius: 8px;
+}
+
+#layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) .spacer {
+    width: 1px;
+    height: 18px;
+    margin-inline: 4px;
+    background: var(--mm-border);
+}
+
+#layout-content > .mm-content-toolbar :is(.mm-back-btn, :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) .mm-read-action) > .inner {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .mm-conversation-container {
@@ -1644,7 +1596,6 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-pill-btn::before {
-    font-family: 'Icons';
     font-weight: 900;
     font-style: normal;
     font-size: 0.9rem;
@@ -1654,17 +1605,8 @@ body:not(.task-login):not(.action-print) #layout {
     height: auto !important;
 }
 
-.mm-pill-btn.reply::before {
-    content: "\f3e5";
-}
 
-.mm-pill-btn.reply-all::before {
-    content: "\f122";
-}
 
-.mm-pill-btn.forward::before {
-    content: "\f064";
-}
 
 /* ==========================================================================
    7. Compose View Styling (Flat fields, Clean Editor Toolbar, Blue Send Pill)
@@ -1767,9 +1709,7 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-compose-footer a.attach::before {
-    font-family: 'Icons';
     font-weight: 900;
-    content: "\f0c6";
     font-size: 1.05rem;
 }
 
@@ -1781,9 +1721,7 @@ body:not(.task-login):not(.action-print) #layout {
 }
 
 .mm-compose-footer a.discard::before {
-    font-family: 'Icons';
     font-weight: 400;
-    content: "\f2ed";
     font-size: 1.05rem;
 }
 
@@ -2015,9 +1953,7 @@ body.task-login #layout-content.mm-login-page {
     }
 
     .mm-mobile-fab .mm-fab-icon::before {
-        font-family: 'Icons';
         font-weight: 900;
-        content: "\f303";
         font-size: 1.25rem;
     }
 
@@ -2182,20 +2118,12 @@ html {
 .mm-add-acc-icon::before,
 .mm-logout-icon::before,
 .mm-more-chevron::before {
-    font-family: 'Icons';
     font-weight: 900;
     line-height: 1;
 }
 
-.mm-tab-primary::before { content: "\f01c"; }
-.mm-tab-unread::before { content: "\f0e0"; }
-.mm-tab-starred::before { content: "\f005"; }
-.mm-tab-attach::before { content: "\f0c6"; }
-.mm-help-btn::before { content: "\f059"; }
 .mm-icon-btn.mm-close-btn::before,
-.mm-dock-close::before { content: "\f00d"; }
 .mm-back-mail-btn::before,
-.mm-compose-back-btn::before { content: "\f060"; }
 
 .mm-quick-drawer {
     position: absolute;
@@ -2401,8 +2329,6 @@ html {
     color: var(--mm-panel-accent);
 }
 
-.mm-add-acc-icon::before { content: "\f067"; }
-.mm-logout-icon::before { content: "\f2f5"; }
 
 /* Settings workspace */
 body.task-settings .mm-settings-tabs-bar {
@@ -2573,9 +2499,7 @@ html.iframe body.task-settings .propform {
     display: flex;
 }
 
-.mm-dock-min::before { content: "\f068"; }
 .mm-dock-max::before,
-.mm-win-popout::before { content: "\f065"; }
 .mm-dock-frame,
 .mm-inline-reply-frame {
     width: 100%;
@@ -2754,17 +2678,6 @@ body.task-mail.action-compose #compose-content > form {
     background: var(--mm-panel-tint);
 }
 
-.mm-tool-link::before { content: "\f0c1"; }
-.mm-tool-emoji::before { content: "\f118"; }
-.mm-tool-image::before { content: "\f03e"; }
-.mm-compose-tool.signature::before { content: "\f303"; }
-.mm-compose-tool.responses::before { content: "\f27a"; }
-.mm-compose-tool.spellcheck::before { content: "\f00c"; }
-.mm-compose-tool.extwin::before { content: "\f35d"; }
-.mm-compose-tool.encrypt::before { content: "\f023"; }
-.mm-tool-more::before { content: "\f142"; }
-.mm-draft-btn::before { font-family: 'Icons'; content: "\f0c7"; }
-.mm-compose-opts-pill::before { content: "\f1de"; }
 
 .mm-opts-badge {
     color: var(--mm-panel-accent);
@@ -2904,7 +2817,6 @@ html.mm-embed-inline body.action-compose .mm-compose-header {
 }
 
 .mm-more-folders-btn:hover { background: var(--mm-hover-bg); }
-.mm-more-chevron::before { content: "\f078"; }
 .mm-show-more .mm-more-chevron { transform: rotate(180deg); }
 
 #mailboxlist .mm-labels-header-item {
@@ -2918,8 +2830,6 @@ html.mm-embed-inline body.action-compose .mm-compose-header {
 }
 
 #mailboxlist .mm-labels-header-item .mm-add-label-btn::before {
-    font-family: 'Icons';
-    content: "\f067";
     margin: 0;
 }
 
@@ -2935,10 +2845,6 @@ html.mm-embed-inline body.action-compose .mm-compose-header {
     background: var(--mm-bg-app);
 }
 
-#layout-menu.mm-nav-sidebar #taskmenu .mm-nav-labels-link::before {
-    font-family: 'Icons';
-    content: "\f07b";
-}
 
 #layout-content.mm-compose-main .mm-compose-footer .mm-compose-tool,
 #layout-content.mm-compose-main .mm-compose-footer .mm-draft-btn {
@@ -3104,18 +3010,7 @@ html.mm-embed-inline body.action-compose .mm-compose-header {
     overflow: hidden;
 }
 
-.mm-msg-print-btn::before,
-.mm-msg-extwin-btn::before,
-.mm-quick-reply-icon::before,
-.mm-fab-icon::before {
-    font-family: 'Icons';
-    font-weight: 900;
-}
 
-.mm-msg-print-btn::before { content: "\f02f"; }
-.mm-msg-extwin-btn::before { content: "\f35d"; }
-.mm-quick-reply-icon::before { content: "\f3e5"; }
-.mm-fab-icon::before { content: "\f303"; }
 
 html.mm-embed-inline .mm-compose-header .mm-compose-title {
     display: block;
@@ -3128,4 +3023,21 @@ html.mm-embed-inline .mm-compose-header .mm-compose-title {
 
 html.mm-embed-inline .mm-compose-footer .extwin {
     display: none;
+}
+
+@media (min-width: 1024px) {
+    html:not(.mm-pane-no_split) .mm-reading-pane > .mm-content-toolbar .mm-back-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    #layout-content > .header.mm-content-toolbar {
+        gap: 3px;
+        padding: 6px;
+    }
+
+    #layout-content > .mm-content-toolbar :is(#mailtoolbar, #toolbar-menu:not(.popupmenu)) {
+        gap: 2px;
+    }
 }
